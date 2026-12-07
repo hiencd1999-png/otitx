@@ -51,6 +51,17 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             self.plan()
 
+    def test_source_scripts_and_external_runtime_are_combined_explicitly(self):
+        code = self.root / 'source'; local = self.root / 'local'
+        (code / 'tools').mkdir(parents=True)
+        (local / 'data/app').mkdir(parents=True)
+        (code / 'tools/launcher.ps1').write_bytes(b'script fixture')
+        (local / 'data/app/app.jar').write_bytes(b'payload fixture')
+        manifest = code / 'release-inputs.json'
+        manifest.write_text(json.dumps({'schemaVersion': 1, 'toolFiles': ['tools/launcher.ps1', 'data/app/app.jar'], 'romFiles': [], 'apkSha256': {}}))
+        plan = release_plan(local, manifest, code_root=code)
+        self.assertEqual([path for _, path in plan['toolFiles']], [code / 'tools/launcher.ps1', local / 'data/app/app.jar'])
+
 
 class DeployTests(unittest.TestCase):
     def setUp(self):

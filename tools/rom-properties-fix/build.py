@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 from datetime import datetime, timezone
 import hashlib
@@ -38,7 +39,7 @@ def main():
     classes = work / 'classes'
     classes.mkdir(parents=True, exist_ok=True)
     dist.mkdir(exist_ok=True)
-    app = source_jar(ROOT / 'data/app/OtisTX-changer.jar')
+    app = source_jar(runtime_root() / 'data/app/OtisTX-changer.jar')
     source_hash = sha(app)
     source = work / ('before-' + source_hash + '.jar')
     if not source.exists():
@@ -72,7 +73,7 @@ def main():
     tests += run(sys.executable, HERE / 'test_properties.py', checked)
     tests += run(sys.executable, HERE / 'test_deploy.py')
     tests += run(sys.executable, ROOT / 'tools/change-fix/test_compat.py', target, target)
-    tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', str(target) + ';' + str(ROOT / 'tools/backup-fix/work/classes') + ';' + str(runtime_libs()),
+    tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', str(target) + ';' + str(archived_input('tools/backup-fix/work/classes')) + ';' + str(runtime_libs()),
                  'com.example.fxproject.ext.BackupOutputTest', ROOT / 'tools/backup-fix/fixtures/twrp-data-backup.txt')
     (dist / 'TESTS.log').write_text(tests, encoding='utf-8')
     target_hash = sha(target)

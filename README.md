@@ -24,3 +24,7 @@ Cookie, Wi-Fi, danh ba, lich su, bao cao thiet bi, backup dien thoai va cache kh
 ## Build và phát hành
 
 Xem [hướng dẫn build, triển khai và đóng gói](docs/BUILD-AND-RELEASE.md) cùng [cách chuẩn bị dependency](dependencies/README.md). Đóng gói dùng danh sách từng file trong `release-inputs.json`, có chế độ `--plan` để kiểm tra trước. Các builder Backup/Change/Properties/Metadata chỉ tạo đầu ra trong `dist`; triển khai PC dùng `tools/deploy-jar.py` và chỉ ghi khi có `--apply`.
+
+## Dữ liệu và kiểm thử thiết bị
+
+[Dữ liệu đang dùng nằm ngoài mã nguồn](docs/LOCAL-DATA.md), được chọn qua cấu hình cục bộ không đưa vào Git. Kiểm thử thiết bị nằm trong [tests/device](tests/device/README.md): mặc định xem trước, yêu cầu serial rõ ràng và cờ cho phép trước khi thay đổi thiết bị. Kiểm thử PC không gọi ADB hoặc chạy phép thử danh bạ thật.

@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib,json,shutil,subprocess,zipfile
 import xml.etree.ElementTree as ET
@@ -47,7 +48,7 @@ def patch_fxml(data):
 
 def main():
     WORK.mkdir(exist_ok=True); DIST.mkdir(exist_ok=True)
-    jar=ROOT/'data/app/OtisTX-changer.jar'
+    jar=runtime_root()/'data/app/OtisTX-changer.jar'
     source=WORK/('before-'+sha(jar)+'.jar')
     if not source.exists(): shutil.copy2(jar,source)
     classes=WORK/'classes'; classes.mkdir(exist_ok=True)

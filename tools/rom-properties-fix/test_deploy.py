@@ -4,17 +4,20 @@ import json
 import shutil
 import subprocess
 import tempfile
+import os
 
 HERE = Path(__file__).resolve().parent
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
 def main():
+    (HERE / 'work').mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=HERE / 'work', prefix='apply-test-') as directory:
         root = Path(directory)
         script = root / 'tools/rom-properties-fix/Apply-Patch.ps1'
         script.parent.mkdir(parents=True)
         shutil.copy2(HERE / 'Apply-Patch.ps1', script)
+        shutil.copy2(HERE.parent / 'RuntimePaths.ps1', root / 'tools/RuntimePaths.ps1')
         app = root / 'data/app/OtisTX-changer.jar'
         app.parent.mkdir(parents=True)
         old, new = b'original jar fixture', b'new jar fixture'
@@ -25,7 +28,7 @@ def main():
         record.write_text(json.dumps(dict(sourceSha256=sha(old), jarSha256=sha(new))))
         manifest = root / 'SHA256SUMS.json'
         manifest.write_text(json.dumps(dict(pcJarSha256=sha(old), files=[dict(path='data/app/OtisTX-changer.jar', bytes=len(old), sha256=sha(old))])))
-        command = ['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-ApplyPending']
+        command = [shutil.which('pwsh') or 'powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(script), '-ApplyPending']
         result = subprocess.run(command, capture_output=True, timeout=30)
         assert result.returncode != 0 and app.read_bytes() == old and record.exists()
         pending.write_bytes(new)

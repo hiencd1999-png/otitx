@@ -8,6 +8,9 @@ param(
     [switch]$NoPause
 )
 $ErrorActionPreference = 'Stop'
+$CodeRoot = [IO.Path]::GetFullPath($Root)
+. (Join-Path (Split-Path -Parent $PSScriptRoot) 'RuntimePaths.ps1')
+$Root = Get-OtisTXRuntimeRoot $CodeRoot
 . (Join-Path $PSScriptRoot 'FingerprintChecks.ps1')
 . (Join-Path $PSScriptRoot 'ReleaseChecks.ps1')
 $script:utf8 = New-Object System.Text.UTF8Encoding($false)

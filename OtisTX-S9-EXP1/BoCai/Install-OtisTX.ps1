@@ -13,7 +13,13 @@ $Adb = Join-Path $PSScriptRoot 'adb\adb.exe'
 $Rom = Join-Path $PSScriptRoot 'RomInstall\OtisTX.zip'
 $ExpectedRomHash = '22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa'
 $RemoteRom = '/sdcard/RomInstall/OtisTX.zip'
-$LogRoot = Join-Path $PSScriptRoot 'Logs'
+$LocalRoot = $env:OTISTX_RUNTIME_ROOT
+$LocalConfig = Join-Path (Split-Path -Parent $BundleRoot) 'runtime.local.json'
+if (-not $LocalRoot -and (Test-Path -LiteralPath $LocalConfig -PathType Leaf)) {
+    $LocalRoot = (Get-Content -LiteralPath $LocalConfig -Raw -Encoding UTF8 | ConvertFrom-Json).runtimeRoot
+}
+if (-not $LocalRoot) { $LocalRoot = Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'OtisTX' }
+$LogRoot = Join-Path $LocalRoot 'reports\installer'
 [IO.Directory]::CreateDirectory($LogRoot) | Out-Null
 $RunId = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
 $LogFile = Join-Path $LogRoot "$RunId-$Mode.log"

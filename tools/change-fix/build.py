@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 from datetime import datetime, timezone
 import hashlib
@@ -40,14 +41,14 @@ def patch_script(data):
 
 
 def main():
-    jar = source_jar(ROOT / 'data/app/OtisTX-changer.jar')
+    jar = source_jar(runtime_root() / 'data/app/OtisTX-changer.jar')
     dist = HERE / 'dist'
     dist.mkdir(parents=True, exist_ok=True)
-    report = json.loads((ROOT / 'tools/view-fix/dist/ROM-BUILD.json').read_text())
+    report = json.loads((archived_input('tools/view-fix/dist/ROM-BUILD.json')).read_text())
     assert report['baselineServicesSha256'] == BASE
     assert report['patchedServicesSha256'] == VIEW
-    assert sha(ROOT / 'tools/view-fix/work/services.before.jar') == BASE
-    assert sha(ROOT / 'tools/view-fix/work/services.view.jar') == VIEW
+    assert sha(archived_input('tools/view-fix/work/services.before.jar')) == BASE
+    assert sha(archived_input('tools/view-fix/work/services.view.jar')) == VIEW
     with zipfile.ZipFile(ROOT / 'OtisTX-S9-EXP1/BoCai/RomInstall/OtisTX.zip') as rom:
         assert hashlib.sha256(rom.read('otistx-port/payload/system/framework/services.jar')).hexdigest() == VIEW
     source_hash = sha(jar)

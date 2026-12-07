@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 from datetime import datetime, timezone
 import hashlib
@@ -34,7 +35,7 @@ def run(*args):
 
 
 def main():
-    app = source_jar(ROOT / 'data/app/OtisTX-changer.jar')
+    app = source_jar(runtime_root() / 'data/app/OtisTX-changer.jar')
     source_hash = sha(app)
     with zipfile.ZipFile(app) as current:
         if HELPER in current.namelist():

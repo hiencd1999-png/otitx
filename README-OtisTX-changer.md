@@ -1,5 +1,7 @@
 # OtisTX changer
 
+**Bố cục dữ liệu hiện tại:** xem `docs/LOCAL-DATA.md`. Launcher đọc runtime ở ngoài source qua cấu hình cục bộ; các đường dẫn `data/`, `backup/`, cookie và báo cáo trong ghi chú lịch sử bên dưới được hiểu là đường dẫn bên trong runtime. Kiểm thử điện thoại đã tách vào `tests/device/` và mặc định chỉ xem trước.
+
 **Phát hành riêng ngày 25/10/2026:** [Tool kèm Java](release/OtisTX-changer-1.1-Tool.zip) và [bộ cài ROM](release/OtisTX-S9-EXP1-ROM-Setup.zip). Hướng dẫn trong [release/README-PHAT-HANH.md](release/README-PHAT-HANH.md); kết quả kiểm tra và checksum trong `release/RELEASE.json`. Tạo lại bằng `python tools/package-release.py`.
 
 Đã rà soát để dọn bản phát hành lặp, ROM trung gian và cache giải nén/build. Mã nguồn sửa lỗi, bằng chứng của báo cáo Shopee, cấu hình, lịch sử và backup cá nhân được giữ. Chi tiết file đã xóa nằm trong `release/CLEANUP.json`. Các thư mục giải nén/build có thể được tạo lại từ JAR, XAPK và script nguồn. Hai gói phát hành không chứa dữ liệu cá nhân.

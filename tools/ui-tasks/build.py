@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib,json,shutil,subprocess,zipfile,sys
 
@@ -17,7 +18,7 @@ def run(*args):
     return result.stdout+result.stderr
 def main():
     WORK.mkdir(exist_ok=True);DIST.mkdir(exist_ok=True)
-    app=ROOT/'data/app/OtisTX-changer.jar'
+    app=runtime_root()/'data/app/OtisTX-changer.jar'
     source=WORK/('before-'+sha(app)+'.jar')
     if not source.exists():shutil.copy2(app,source)
     if len(sys.argv)>1:source=Path(sys.argv[1]).resolve()
@@ -42,7 +43,7 @@ def main():
     test_cp=str(target)+';'+str(classes)+';'+str(runtime_libs())
     log=run(JAVA/'java.exe','-Xverify:all','-Dprism.order=sw','-cp',test_cp,'com.example.fxproject.ext.UiTasksTest')
     (DIST/'TASK-TEST.log').write_text(log,encoding='utf-8')
-    run(JAVA/'java.exe','-Xverify:all','-Dprism.order=sw','-cp',str(target)+';'+str(ROOT/'tools/shopee-link/work/classes')+';'+str(runtime_libs()),'com.example.fxproject.ext.ShopeeLinkTest')
+    run(JAVA/'java.exe','-Xverify:all','-Dprism.order=sw','-cp',str(target)+';'+str(archived_input('tools/shopee-link/work/classes'))+';'+str(runtime_libs()),'com.example.fxproject.ext.ShopeeLinkTest')
     result={'version':'1.1','sourceSha256':sha(app),'patchBaseSha256':sha(source),'jarSha256':sha(target),'changedExistingEntries':changed,'addedEntries':added,'deployed':False,'tests':'UiTasksTest + ShopeeLinkTest passed'}
     (DIST/'BUILD.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

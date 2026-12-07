@@ -14,6 +14,7 @@ from textwrap import dedent
 import sys
 from build_support import java_bin
 from release_support import release_plan
+from runtime_support import runtime_root
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'release'
@@ -113,10 +114,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--keep-staging', action='store_true', help='Keep temporary release trees for debugging')
     parser.add_argument('--plan', action='store_true', help='Validate exact inputs without creating a release')
-    parser.add_argument('--root', type=Path, default=ROOT, help='Local runtime and ROM input root')
+    parser.add_argument('--root', type=Path, default=runtime_root(ROOT), help='External local runtime and ROM input root')
     args = parser.parse_args()
     input_root = args.root.resolve()
-    plan = release_plan(input_root, ROOT / 'release-inputs.json')
+    plan = release_plan(input_root, ROOT / 'release-inputs.json', code_root=ROOT)
     if args.plan:
         print(json.dumps({group: [name for name, _ in entries] for group, entries in plan.items()}, ensure_ascii=False, indent=2))
         return
@@ -129,7 +130,7 @@ def main():
         bundle = stage / 'OtisTX-S9-EXP1'
         sums = json.loads((input_root / 'SHA256SUMS.json').read_text('utf-8-sig'))
         jar_hash = sha(input_root / 'data/app/OtisTX-changer.jar')
-        rom_hash = sha(input_root / 'OtisTX-S9-EXP1' / ROM_REL)
+        rom_hash = sha(ROOT / 'OtisTX-S9-EXP1' / ROM_REL)
         assert jar_hash == sums['pcJarSha256'], 'Runtime JAR differs from manifest'
         assert rom_hash == sums['integratedRomSha256'], 'ROM differs from manifest'
         for relative in ['data/app/view-pending.json', 'data/app/properties-pending.json']:

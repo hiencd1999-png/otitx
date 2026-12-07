@@ -1,6 +1,8 @@
 param([switch]$Restart)
 $ErrorActionPreference='Stop'
-$Root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$CodeRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+. (Join-Path (Join-Path $CodeRoot 'tools') 'RuntimePaths.ps1')
+$Root = Get-OtisTXRuntimeRoot $CodeRoot
 $BuildPath=Join-Path $PSScriptRoot 'dist\BUILD.json'
 $Build=Get-Content -LiteralPath $BuildPath -Raw | ConvertFrom-Json
 $Source=Join-Path $PSScriptRoot 'dist\OtisTX-changer-ui-tasks.jar'
@@ -31,5 +33,5 @@ foreach ($Entry in $Sums.files) { if ($Entry.path.Replace('\','/') -eq 'data/app
 $Sums | ConvertTo-Json -Depth 80 | Set-Content -LiteralPath $SumsFile -Encoding UTF8
 $Build.deployed=$true
 $Build | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath $BuildPath -Encoding UTF8
-if ($Restart) { & (Join-Path $Root 'tools\Start-OtisTX-changer.ps1') -Background }
+if ($Restart) { & (Join-Path $CodeRoot 'tools\Start-OtisTX-changer.ps1') -Background }
 Write-Output 'UI background tasks patch installed and verified.'

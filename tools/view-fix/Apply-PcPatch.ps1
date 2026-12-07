@@ -1,6 +1,8 @@
 param([switch]$Stage, [switch]$ApplyPending)
 $ErrorActionPreference = 'Stop'
-$Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$CodeRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+. (Join-Path (Join-Path $CodeRoot 'tools') 'RuntimePaths.ps1')
+$Root = Get-OtisTXRuntimeRoot $CodeRoot
 $App = Join-Path $Root 'data\app\OtisTX-changer.jar'
 $Pending = Join-Path $Root 'data\app\OtisTX-changer-view.pending.jar'
 $PendingRecord = Join-Path $Root 'data\app\view-pending.json'

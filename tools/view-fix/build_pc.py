@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib
 import json
@@ -14,7 +15,7 @@ JAVA = java_bin()
 TOOLS = build_tools()
 WORK = HERE / 'work'
 DIST = HERE / 'dist'
-JAR = ROOT / 'data/app/OtisTX-changer.jar'
+JAR = runtime_root() / 'data/app/OtisTX-changer.jar'
 
 
 def sha(path):

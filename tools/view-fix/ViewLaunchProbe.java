@@ -6,6 +6,7 @@ import java.util.*;
 /** Exercise the real patched View launch method with the normal desktop arguments. */
 public final class ViewLaunchProbe {
     public static void main(String[] args) throws Exception {
+        if (args.length != 3 || !"--run".equals(args[1]) || !"--allow-device-changes".equals(args[2])) throw new IllegalArgumentException("Explicit device selection and consent flags are required before ADB starts.");
         Path root = Paths.get(System.getProperty("pchanger.root"));
         Class<?> type = Class.forName("com.package.J");
         Constructor<?> ctor = type.getDeclaredConstructors()[0];

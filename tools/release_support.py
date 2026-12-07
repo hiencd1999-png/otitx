@@ -8,8 +8,9 @@ PRIVATE_PARTS = {'wifi', 'history', 'reports', 'backups', 'backup', 'baocao-may'
 PRIVATE_NAMES = {'cookies.txt', 'android_info.txt', 'shopee-link.txt'}
 
 
-def release_plan(root, manifest=None):
+def release_plan(root, manifest=None, code_root=None):
     root = Path(root).resolve()
+    code_root = Path(code_root).resolve() if code_root else root
     path = Path(manifest) if manifest else root / 'release-inputs.json'
     data = json.loads(path.read_text('utf-8-sig'))
     if data.get('schemaVersion') != 1:
@@ -29,8 +30,9 @@ def release_plan(root, manifest=None):
             lower = [part.casefold() for part in rel.parts]
             if PRIVATE_PARTS.intersection(lower) or lower[-1] in PRIVATE_NAMES or re.search(r'\.log(?:\.|$)', lower[-1]):
                 raise ValueError('Private or generated input: ' + relative)
-            source = root.joinpath(*rel.parts)
-            if not source.resolve().is_relative_to(root) or any(p.is_symlink() or p.is_junction() for p in [source, *source.parents] if p != root.parent):
+            origin = root if rel.parts[0] in ('data', 'apk') else code_root
+            source = origin.joinpath(*rel.parts)
+            if not source.resolve().is_relative_to(origin) or any(p.is_symlink() or p.is_junction() for p in [source, *source.parents] if p != origin.parent):
                 raise ValueError('Linked release input: ' + relative)
             if not source.is_file():
                 raise FileNotFoundError('Missing release input: ' + relative)

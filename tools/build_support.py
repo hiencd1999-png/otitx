@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import shutil
+from runtime_support import runtime_root
 
 ROOT = Path(__file__).resolve().parent.parent
 DEPENDENCIES = ROOT / 'dependencies'
@@ -58,6 +59,8 @@ def build_tools():
 
 
 def source_jar(default):
+    if not Path(default).exists():
+        default = runtime_root() / 'data/app/OtisTX-changer.jar'
     parser = argparse.ArgumentParser(description='Build and test only; deploy separately.')
     parser.add_argument('--source', type=Path, default=default, help='Exact pre-patch baseline JAR')
     return parser.parse_args().source.resolve()

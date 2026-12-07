@@ -9,8 +9,8 @@
     },
     {
       "path": "BoCai/Install-OtisTX.ps1",
-      "size": 42020,
-      "sha256": "29471c6b1c3cf5cb0bbd613dc9169d3b282602fe951f02eeaca3df13b75cacca"
+      "size": 42453,
+      "sha256": "eaaf0d1f4a598057279b3730396dc2ab1fc29bcd807fc354b9fa45e7c0255fd2"
     },
     {
       "path": "BoCai/RomInstall/OtisTX.zip",

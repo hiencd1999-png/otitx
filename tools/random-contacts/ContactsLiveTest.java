@@ -6,6 +6,7 @@ import java.util.concurrent.TimeUnit;
 /** Exercise the post-Change component on a connected device without running Change/Format Data. */
 public final class ContactsLiveTest {
     public static void main(String[] args) throws Exception {
+        if (args.length != 4 || !"--run".equals(args[2]) || !"--allow-contact-reset".equals(args[3])) throw new IllegalArgumentException("Explicit device selection and consent flags are required before ADB starts.");
         AndroidDebugBridge.init(false);
         try {
             AndroidDebugBridge bridge = AndroidDebugBridge.createBridge(args[0], false);

@@ -92,7 +92,8 @@
     "apk/socksdroid.apk",
     "data/info/config.txt",
     "data/info/locationCountry.json",
-    "data/info/version"
+    "data/info/version",
+    "tools/RuntimePaths.ps1"
   ],
   "romFiles": [
     "OtisTX-S9-EXP1/BoCai/adb/adb.exe",

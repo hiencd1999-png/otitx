@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 from datetime import datetime, timezone
 import hashlib
@@ -34,9 +35,9 @@ def main():
     classes = work / 'classes'
     classes.mkdir(parents=True, exist_ok=True)
     dist.mkdir(exist_ok=True)
-    app = source_jar(ROOT / 'data/app/OtisTX-changer.jar')
+    app = source_jar(runtime_root() / 'data/app/OtisTX-changer.jar')
     source_hash = sha(app)
-    previous = json.loads((ROOT / 'tools/rom-properties-fix/dist/BUILD.json').read_text(encoding='utf-8-sig'))
+    previous = json.loads((archived_input('tools/rom-properties-fix/dist/BUILD.json')).read_text(encoding='utf-8-sig'))
     assert source_hash == previous['jarSha256'], 'Expected the verified properties-fix artifact as baseline'
     source = work / ('before-' + source_hash + '.jar')
     if not source.exists():
@@ -52,7 +53,7 @@ def main():
     with zipfile.ZipFile(source) as old, zipfile.ZipFile(target) as new:
         assert new.testzip() is None and new.namelist() == old.namelist()
         assert [name for name in old.namelist() if old.read(name) != new.read(name)] == [CLASS]
-    test_cp = str(target) + ';' + str(classes) + ';' + str(ROOT / 'tools/rom-properties-fix/work/classes') + ';' + cp
+    test_cp = str(target) + ';' + str(classes) + ';' + str(archived_input('tools/rom-properties-fix/work/classes')) + ';' + cp
     raw, checked = work / 'commit.sh', work / 'commit-checked.sh'
     tests = run(JAVA / 'java.exe', '-cp', test_cp, 'PatchProperties', target, raw, ROOT / 'tools/rom-properties-fix/cleanup.sh', '--inspect')
     tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', test_cp, 'ProfileGuardTest', raw, checked)
@@ -62,7 +63,7 @@ def main():
         tests += run(sys.executable, ROOT / 'tools/rom-properties-fix/test_properties.py', script)
     tests += run(sys.executable, ROOT / 'tools/rom-properties-fix/test_deploy.py')
     tests += run(sys.executable, ROOT / 'tools/change-fix/test_compat.py', target, target)
-    tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', str(target) + ';' + str(ROOT / 'tools/backup-fix/work/classes') + ';' + str(runtime_libs()),
+    tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', str(target) + ';' + str(archived_input('tools/backup-fix/work/classes')) + ';' + str(runtime_libs()),
                  'com.example.fxproject.ext.BackupOutputTest', ROOT / 'tools/backup-fix/fixtures/twrp-data-backup.txt')
     (dist / 'PC-TESTS.log').write_text(tests, encoding='utf-8')
     assert sha(app) == source_hash

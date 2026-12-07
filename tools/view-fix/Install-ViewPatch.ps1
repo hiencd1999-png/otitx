@@ -1,6 +1,8 @@
 param([string]$Serial, [switch]$Install, [switch]$Rollback)
 $ErrorActionPreference = 'Stop'
-$Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$CodeRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+. (Join-Path (Join-Path $CodeRoot 'tools') 'RuntimePaths.ps1')
+$Root = Get-OtisTXRuntimeRoot $CodeRoot
 $Adb = Join-Path $Root 'data\adb\adb.exe'
 $Dist = Join-Path $PSScriptRoot 'dist'
 $Manifest = Get-Content -LiteralPath (Join-Path $Dist 'ROM-BUILD.json') -Raw | ConvertFrom-Json

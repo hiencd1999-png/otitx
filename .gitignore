@@ -27,3 +27,11 @@
 
 # Release archives, staging trees and generated manifests are output only.
 /release/
+
+# Local runtime location and private/device material never belong in source.
+/runtime.local.json
+/reports/
+/private/
+*.p12
+*.jks
+*.keystore

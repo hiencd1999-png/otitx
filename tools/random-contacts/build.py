@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib,json,shutil,subprocess,zipfile
 
@@ -18,7 +19,7 @@ def run(*args):
  if r.stdout:print(r.stdout.strip(),flush=True)
 
 def main():
- current=ROOT/'data/app/OtisTX-changer.jar'
+ current=runtime_root()/'data/app/OtisTX-changer.jar'
  source=WORK/('before-'+sha(current)+'.jar')
  if not source.exists():shutil.copy2(current,source)
  with zipfile.ZipFile(source) as z:
@@ -34,7 +35,8 @@ def main():
  with zipfile.ZipFile(unsigned,'a',zipfile.ZIP_DEFLATED) as z:z.write(dex/'classes.dex','classes.dex')
  aligned=WORK/'helper-aligned.apk'
  run(sdk/'zipalign.exe','-f','4',unsigned,aligned)
- key=WORK/'contacts-local.p12'
+ key=runtime_root()/'private/keys/contacts-local.p12'
+ key.parent.mkdir(parents=True,exist_ok=True)
  if not key.exists():run(JAVA/'keytool.exe','-genkeypair','-keystore',key,'-storetype','PKCS12','-storepass','android','-keypass','android','-alias','contacts','-keyalg','RSA','-keysize','2048','-validity','3650','-dname','CN=OtisTX Local Synthetic Contacts')
  runtime=DIST/'contacts-helper.apk'
  run(JAVA/'java.exe','-jar',sdk/'lib/apksigner.jar','sign','--ks',key,'--ks-pass','pass:android','--out',runtime,aligned)

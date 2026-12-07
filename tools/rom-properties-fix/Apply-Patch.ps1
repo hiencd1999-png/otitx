@@ -1,6 +1,8 @@
 param([switch]$ApplyPending)
 $ErrorActionPreference = 'Stop'
-$Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$CodeRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+. (Join-Path (Join-Path $CodeRoot 'tools') 'RuntimePaths.ps1')
+$Root = Get-OtisTXRuntimeRoot $CodeRoot
 $App = Join-Path $Root 'data\app\OtisTX-changer.jar'
 $Pending = Join-Path $Root 'data\app\OtisTX-changer-properties.pending.jar'
 $RecordPath = Join-Path $Root 'data\app\properties-pending.json'
@@ -12,7 +14,7 @@ if ($Record.PSObject.Properties.Name -contains 'buildReport') {
     if ($Record.buildReport -notin @('tools/rom-properties-fix/dist/BUILD.json', 'tools/profile-metadata-fix/dist/BUILD.json')) {
         throw 'Unknown properties build report; current JAR preserved.'
     }
-    $BuildPath = Join-Path $Root $Record.buildReport
+    $BuildPath = Join-Path $CodeRoot $Record.buildReport
 }
 $CurrentHash = Sha $App
 if ($CurrentHash -ne $Record.jarSha256) {

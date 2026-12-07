@@ -3,6 +3,11 @@
 This cannot attach to, inspect, or claim results for the original Shopee process.
 """
 import argparse
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from device_support import authorize
+from runtime_support import archived_input
 import collections
 import datetime as dt
 import hashlib
@@ -173,8 +178,10 @@ def score(out):
     return result
 
 
-def main(serial):
-    out = ROOT / 'dist' / ('measurement-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S'))
+def main(serial, ctx=None):
+    if ctx is None:
+        raise RuntimeError('Live measurement requires explicit authorization through the device runner.')
+    out = ctx.output / ('measurement-' + dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f'))
     out.mkdir(parents=True, exist_ok=False)
     records = []
     session = dict(startedUtc=dt.datetime.now(dt.timezone.utc).isoformat(), serial=serial,
@@ -182,7 +189,7 @@ def main(serial):
                    targetSdk=35, permissions=[], inProcessShopeeTrace=False)
 
     def adb(name, args, timeout=20, check=True):
-        r = subprocess.run(['adb', '-s', serial] + args, capture_output=True, timeout=timeout)
+        r = subprocess.run([str(ctx.adb), '-s', serial] + args, capture_output=True, timeout=timeout)
         stdout, stderr = r.stdout.decode('utf-8', errors='replace'), r.stderr.decode('utf-8', errors='replace')
         (out / (name + '.txt')).write_text(stdout, encoding='utf-8')
         if stderr:
@@ -206,8 +213,10 @@ def main(serial):
         if adb('package-before', ['shell', 'pm path ' + PACKAGE], check=False).strip():
             raise RuntimeError('Own package already exists; preserve it')
         absent_verified = True
-        build = json.loads((ROOT / 'work/measurement/BUILD.json').read_text(encoding='utf-8'))
+        build = json.loads(archived_input('tools/shopee-audit/work/measurement/BUILD.json').read_text(encoding='utf-8'))
         apk = pathlib.Path(build['apk'])
+        if not apk.exists():
+            apk = archived_input('tools/shopee-audit/work/measurement/Local-Measurement.apk')
         assert hashlib.sha256(apk.read_bytes()).hexdigest() == build['sha256']
         write_json(out / 'BUILD.json', build)
         adb('shopee-before', ['shell', 'dumpsys package com.shopee.vn'])
@@ -225,7 +234,7 @@ def main(serial):
             sample = None
             deadline = time.monotonic() + 65
             while time.monotonic() < deadline:
-                r = subprocess.run(['adb', '-s', serial, 'shell', 'run-as', PACKAGE, 'cat', 'files/result.json'],
+                r = subprocess.run([str(ctx.adb), '-s', serial, 'shell', 'run-as', PACKAGE, 'cat', 'files/result.json'],
                                    capture_output=True, timeout=10)
                 if r.returncode == 0:
                     try:
@@ -287,7 +296,10 @@ def self_test():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--serial', default='e43b1e4daf9c78')
+    parser.add_argument('--serial')
+    parser.add_argument('--run', action='store_true')
+    parser.add_argument('--allow-device-changes', action='store_true')
+    parser.add_argument('--runtime-root', type=Path)
     parser.add_argument('--score-only', type=pathlib.Path)
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
@@ -296,4 +308,6 @@ if __name__ == '__main__':
     elif args.score_only:
         score(args.score_only)
     else:
-        main(args.serial)
+        ctx = authorize('measure-profile', args.serial, args.run, args.allow_device_changes, runtime=args.runtime_root)
+        if ctx is not None:
+            main(ctx.serial, ctx)

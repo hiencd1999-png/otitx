@@ -5,7 +5,9 @@ if ($Background) {
     Start-Process -FilePath 'powershell.exe' -ArgumentList $BackgroundArguments -WindowStyle Hidden | Out-Null
     exit 0
 }
-$RuntimeRoot = Split-Path -Parent $PSScriptRoot
+$CodeRoot = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'RuntimePaths.ps1')
+$RuntimeRoot = Get-OtisTXRuntimeRoot $CodeRoot
 $JavaExe = Join-Path $RuntimeRoot 'runtime\java\bin\java.exe'
 if (!(Test-Path -LiteralPath $JavaExe -PathType Leaf)) {
     $JavaExe = 'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin\java.exe'
@@ -19,10 +21,10 @@ foreach ($Name in @('cryptoutils64.dll','libcrypto-3-x64.dll','libwinpthread-1.d
     if (!(Test-Path -LiteralPath $NativeFile -PathType Leaf)) { throw "Khong tim thay thu vien can thiet: $NativeFile" }
 }
 if (-not $VerifyOnly -and (Test-Path -LiteralPath (Join-Path $RuntimeRoot 'data\app\view-pending.json'))) {
-    & (Join-Path $RuntimeRoot 'tools\view-fix\Apply-PcPatch.ps1') -ApplyPending
+    & (Join-Path $CodeRoot 'tools\view-fix\Apply-PcPatch.ps1') -ApplyPending
 }
 if (-not $VerifyOnly -and (Test-Path -LiteralPath (Join-Path $RuntimeRoot 'data\app\properties-pending.json'))) {
-    & (Join-Path $RuntimeRoot 'tools\rom-properties-fix\Apply-Patch.ps1') -ApplyPending
+    & (Join-Path $CodeRoot 'tools\rom-properties-fix\Apply-Patch.ps1') -ApplyPending
     if (Test-Path -LiteralPath (Join-Path $RuntimeRoot 'data\app\properties-pending.json')) {
         throw 'Close the current tool before reopening it to apply the properties update.'
     }
@@ -34,7 +36,7 @@ $ErrLog = Join-Path $LogRoot ($SessionName + '.stderr.log')
 $JvmLog = Join-Path $LogRoot ($SessionName + '.jvm.log')
 $Arguments = '"-Dpchanger.root=' + $RuntimeRoot + '" "-Duser.dir=' + $RuntimeRoot + '" -Dfile.encoding=UTF-8 "-XX:ErrorFile=' + $JvmLog + '" -cp "' + $AppJar + ';' + (Join-Path $RuntimeRoot 'data\lib\*') + '" com.example.fxproject.ext.OriginalLauncher'
 if ($VerifyOnly) {
-    [pscustomobject]@{ Root=$RuntimeRoot; JarSha256=(Get-FileHash -LiteralPath $AppJar -Algorithm SHA256).Hash; NativeRoot=$NativeRoot; LogRoot=$LogRoot; Arguments=$Arguments }
+    [pscustomobject]@{ CodeRoot=$CodeRoot; Root=$RuntimeRoot; JarSha256=(Get-FileHash -LiteralPath $AppJar -Algorithm SHA256).Hash; NativeRoot=$NativeRoot; LogRoot=$LogRoot; Arguments=$Arguments }
     exit 0
 }
 New-Item -ItemType Directory -Path $LogRoot -Force | Out-Null

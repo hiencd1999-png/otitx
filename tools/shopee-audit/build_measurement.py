@@ -1,6 +1,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from runtime_support import runtime_root, archived_input
 from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 """Build the isolated, permission-free measurement APK using existing local SDK tools."""
 import hashlib
@@ -45,7 +46,8 @@ def main():
         apk.write(dex / 'classes.dex', 'classes.dex')
     aligned = WORK / 'aligned.apk'
     run(SDK / 'zipalign.exe', '-f', '4', unsigned, aligned)
-    key = WORK / 'local-measurement.p12'
+    key = runtime_root() / 'private/keys/local-measurement.p12'
+    key.parent.mkdir(parents=True, exist_ok=True)
     if not key.exists():
         run(JAVA / 'keytool.exe', '-genkeypair', '-keystore', key, '-storetype', 'PKCS12',
             '-storepass', 'android', '-keypass', 'android', '-alias', 'measure', '-keyalg', 'RSA',

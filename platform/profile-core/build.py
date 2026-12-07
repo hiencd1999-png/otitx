@@ -107,7 +107,7 @@ def main():
             entry = zipfile.ZipInfo('platform/profile-core/' + file.relative_to(HERE).as_posix(), (2026, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(entry, file.read_bytes())
-        for relative in ('tools/build_support.py', 'dependencies/lock.json', 'dependencies/import-local.py', 'dependencies/README.md'):
+        for relative in ('tools/build_support.py', 'tools/runtime_support.py', 'dependencies/lock.json', 'dependencies/import-local.py', 'dependencies/README.md'):
             entry = zipfile.ZipInfo(relative, (2026, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(entry, (ROOT / relative).read_bytes())

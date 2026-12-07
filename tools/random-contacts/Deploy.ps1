@@ -1,6 +1,8 @@
 param([switch]$Restart)
 $ErrorActionPreference='Stop'
-$Root=Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$CodeRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+. (Join-Path (Join-Path $CodeRoot 'tools') 'RuntimePaths.ps1')
+$Root = Get-OtisTXRuntimeRoot $CodeRoot
 $Build=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'dist\BUILD.json') -Raw | ConvertFrom-Json
 $Source=Join-Path $PSScriptRoot 'dist\OtisTX-changer-contacts.jar'
 $App=Join-Path $Root 'data\app\OtisTX-changer.jar'
@@ -30,5 +32,5 @@ foreach ($Entry in $Sums.files) { if ($Entry.path.Replace('\','/') -eq 'data/app
 $Sums | ConvertTo-Json -Depth 80 | Set-Content -LiteralPath $SumsFile -Encoding UTF8
 $Build.deployed=$true
 $Build | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'dist\BUILD.json') -Encoding UTF8
-if ($Restart) { & (Join-Path $Root 'tools\Start-OtisTX-changer.ps1') -Background }
+if ($Restart) { & (Join-Path $CodeRoot 'tools\Start-OtisTX-changer.ps1') -Background }
 Write-Output 'Contacts feature installed and verified.'

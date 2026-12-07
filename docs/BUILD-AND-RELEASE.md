@@ -49,4 +49,8 @@ python -m unittest discover -s tests -v
 python platform/profile-core/build.py
 ```
 
-Lệnh unittest chỉ dùng fixture cục bộ. Các script kiểm thử điện thoại trong `tools/` là nhóm riêng; không chạy chúng bằng phép quét tự động toàn bộ repository.
+Lệnh unittest chỉ dùng fixture cục bộ. Kiểm thử điện thoại nằm trong `tests/device/`, chỉ chạy qua runner với serial và các cờ cho phép riêng. Mặc định runner chỉ in kế hoạch; xem `tests/device/README.md`.
+
+## Dữ liệu cục bộ
+
+Xem `LOCAL-DATA.md` để di chuyển runtime và dữ liệu cá nhân ra ngoài checkout. Launcher và đóng gói đọc `runtime.local.json` (bị Git bỏ qua); lịch sử build và bằng chứng thiết bị cũ nằm trong archive runtime. Khóa ký helper được giữ ngoài source để build lại vẫn dùng đúng khóa cũ.
