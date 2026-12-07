@@ -13,3 +13,7 @@ Mở lại `Mo-OtisTX-changer.cmd` tại thư mục dự án này để nạp b�
 Bản sửa B7 tích hợp sẵn trong [ZIP tool](../../release/OtisTX-changer-1.1-Tool.zip). [Bộ cài ROM](../../release/OtisTX-S9-EXP1-ROM-Setup.zip) phát hành riêng. Giải nén tool vào thư mục mới rồi mở `Mo-OtisTX-changer.cmd`. Kiểm tra CRC, hash từng file, Java, launcher và bộ cài ROM sau giải nén đều đạt; checksum toàn ZIP nằm trong file `.zip.sha256` kế bên. Chi tiết trong `release/RELEASE.json`.
 
 Tạo, kiểm tra và áp dụng lại sau khi có JAR nền mới: `python tools/backup-fix/build.py`. Script từ chối cập nhật khi tool đang mở hoặc cấu trúc hook khác dự kiến; chạy lại trên đúng bản đã sửa sẽ không thay đổi JAR.
+
+## Quy trình build hiện tại
+
+Các ghi chú triển khai ở trên mô tả bản phát hành lịch sử. Quy trình mới tách build khỏi triển khai; xem [hướng dẫn build và phát hành](../../docs/BUILD-AND-RELEASE.md). Dependency được nhập vào `dependencies/` theo lock; không lấy SDK hoặc thư viện từ cache `work/`.

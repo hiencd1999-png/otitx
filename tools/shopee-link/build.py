@@ -1,11 +1,14 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib,json,shutil,subprocess,zipfile
 import xml.etree.ElementTree as ET
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
-JAVA=Path(r'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin')
-TOOLS=Path(r'D:\[12]-Pchanger-S9-4.4\pchanger-extended\build-tools')
+JAVA = java_bin()
+TOOLS = build_tools()
 WORK=HERE/'work'; DIST=HERE/'dist'
 UI='com/example/fxproject/ext/DeviceWifiUi.class'
 FXML='com/example/fxproject/fxml/hello-view.fxml'
@@ -48,7 +51,7 @@ def main():
     source=WORK/('before-'+sha(jar)+'.jar')
     if not source.exists(): shutil.copy2(jar,source)
     classes=WORK/'classes'; classes.mkdir(exist_ok=True)
-    cp=';'.join(map(str,[source,ROOT/'data/lib/*',TOOLS/'asm-9.7.1.jar',TOOLS/'asm-tree-9.7.1.jar']))
+    cp=';'.join(map(str,[source,runtime_libs(),TOOLS/'asm-9.7.1.jar',TOOLS/'asm-tree-9.7.1.jar']))
     run(JAVA/'javac.exe','--release','11','-encoding','UTF-8','-cp',cp,'-d',classes,*HERE.glob('*.java'))
     run(JAVA/'java.exe','-cp',str(classes)+';'+cp,'PatchShopeeLink',source,classes)
     replacement={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')
@@ -66,7 +69,7 @@ def main():
         added=[n for n in new.namelist() if n not in old.namelist()]
         assert added and all(n.startswith('com/example/fxproject/ext/ShopeeLink') for n in added)
     # The built artifact takes precedence over compile output, exercising the shipped hook.
-    run(JAVA/'java.exe','-Xverify:all','-cp',str(target)+';'+str(classes)+';'+str(ROOT/'data/lib/*'),'com.example.fxproject.ext.ShopeeLinkTest',DIST/'UI-PREVIEW.png')
+    run(JAVA/'java.exe','-Xverify:all','-cp',str(target)+';'+str(classes)+';'+str(runtime_libs()),'com.example.fxproject.ext.ShopeeLinkTest',DIST/'UI-PREVIEW.png')
     report={'sourceSha256':sha(source),'jarSha256':sha(target),'changedExistingEntries':changed,
             'addedEntries':added,'tests':'ShopeeLinkTest passed','deployed':False,'singleLink':True}
     (DIST/'BUILD.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -1,4 +1,7 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib
 import json
 import shutil
@@ -7,8 +10,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-JAVA = Path(r'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin')
-TOOLS = Path(r'D:\[12]-Pchanger-S9-4.4\pchanger-extended\build-tools')
+JAVA = java_bin()
+TOOLS = build_tools()
 WORK = HERE / 'work'
 DIST = HERE / 'dist'
 JAR = ROOT / 'data/app/OtisTX-changer.jar'
@@ -33,7 +36,7 @@ def main():
         shutil.copy2(JAR, source)
     classes = WORK / 'pc-classes'
     classes.mkdir(exist_ok=True)
-    cp = ';'.join(map(str, [source, ROOT / 'data/lib/*', TOOLS / 'asm-9.7.1.jar', TOOLS / 'asm-tree-9.7.1.jar']))
+    cp = ';'.join(map(str, [source, runtime_libs(), TOOLS / 'asm-9.7.1.jar', TOOLS / 'asm-tree-9.7.1.jar']))
     run(JAVA / 'javac.exe', '--release', '11', '-encoding', 'UTF-8', '-cp', cp, '-d', classes,
         HERE / 'ViewProcess.java', HERE / 'PatchView.java', HERE / 'ViewProcessTest.java')
     run(JAVA / 'java.exe', '-Xverify:all', '-cp', str(classes) + ';' + cp, 'com.example.fxproject.ext.ViewProcessTest')
@@ -56,7 +59,7 @@ def main():
         added = [n for n in new.namelist() if n not in old.namelist()]
         assert added and all(n.startswith('com/example/fxproject/ext/ViewProcess') for n in added)
     # Load the actual patched obfuscated class under the verifier without launching the UI.
-    verify_cp = str(target) + ';' + str(ROOT / 'data/lib/*')
+    verify_cp = str(target) + ';' + str(runtime_libs())
     run(JAVA / 'javap.exe', '-p', '-classpath', verify_cp, 'com.package.J')
     report = {'sourceSha256': sha(source), 'jarSha256': sha(target), 'changedExistingEntries': changed,
               'addedEntries': added, 'deployed': False, 'tests': 'ViewProcessTest passed'}

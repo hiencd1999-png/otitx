@@ -19,3 +19,7 @@ Kiểm chứng: chạy shell guard với hai bản hợp lệ, hash lạ, hash s
 Chưa chạy lại Change trên điện thoại vì `adb devices -l` không có thiết bị. Không reboot, flash hoặc format thiết bị trong lần sửa này.
 
 Để tạo và áp dụng lại sau khi build tool mới, đóng tool rồi chạy `python tools/change-fix/build.py`. Script giữ lại mọi resource/class hiện có và từ chối sửa nếu cấu trúc guard không đúng dự kiến.
+
+## Quy trình build hiện tại
+
+Các ghi chú triển khai ở trên mô tả bản phát hành lịch sử. Quy trình mới tách build khỏi triển khai; xem [hướng dẫn build và phát hành](../../docs/BUILD-AND-RELEASE.md). Dependency được nhập vào `dependencies/` theo lock; không lấy SDK hoặc thư viện từ cache `work/`.

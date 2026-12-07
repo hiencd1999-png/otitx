@@ -1,5 +1,8 @@
 """Move the default wallpaper to a neutral path and update installer checks."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 from datetime import datetime, timezone
 import copy
 import hashlib
@@ -8,10 +11,12 @@ import os
 import shutil
 import subprocess
 import zipfile
+import argparse
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-BUNDLE = ROOT / 'OtisTX-S9-EXP1'
+SOURCE_BUNDLE = ROOT / 'OtisTX-S9-EXP1'
+BUNDLE = HERE / 'dist/rom-bundle/OtisTX-S9-EXP1'
 ROM = BUNDLE / 'BoCai/RomInstall/OtisTX.zip'
 OLD = 'system/product/etc/otistx/wallpaper.png'
 NEW = 'system/product/etc/wallpaper.png'
@@ -31,8 +36,20 @@ def write_json(path, value):
 
 
 def main():
+    global SOURCE_BUNDLE, BUNDLE, ROM
+    parser = argparse.ArgumentParser(description='Build a separate ROM installer bundle; never deploy it.')
+    parser.add_argument('--bundle', type=Path, default=SOURCE_BUNDLE, help='Exact pre-patch installer bundle')
+    parser.add_argument('--output', type=Path, default=BUNDLE, help='Fresh directory inside this module dist/')
+    args = parser.parse_args()
+    SOURCE_BUNDLE, BUNDLE = args.bundle.resolve(), args.output.resolve()
+    if not BUNDLE.is_relative_to((HERE / 'dist').resolve()) or BUNDLE.is_relative_to(SOURCE_BUNDLE):
+        raise ValueError('Output must be inside dist and outside the input bundle.')
+    ROM = BUNDLE / 'BoCai/RomInstall/OtisTX.zip'
     work, dist = HERE / 'work', HERE / 'dist'
     work.mkdir(exist_ok=True); dist.mkdir(exist_ok=True)
+    if BUNDLE.exists():
+        raise RuntimeError('Output bundle already exists; choose a fresh output directory before rebuilding.')
+    shutil.copytree(SOURCE_BUNDLE, BUNDLE, ignore=shutil.ignore_patterns('Logs'))
     old_hash = sha(ROM)
     backup = work / ('ROM-before-wallpaper-' + old_hash[:16] + '.zip')
     if not backup.exists():
@@ -85,7 +102,7 @@ def main():
         for name in ('otistx-port/manifest.tsv', 'otistx-port/SHA256SUMS', VISUAL):
             assert b'etc/otistx/wallpaper.png' not in new.read(name)
         (work / 'visual-defaults.sh').write_bytes(new.read(VISUAL))
-    subprocess.run(['python', str(HERE / 'test_rom.py'), str(work / 'visual-defaults.sh'), str(staged)], check=True)
+    subprocess.run([sys.executable, str(HERE / 'test_rom.py'), str(work / 'visual-defaults.sh'), str(staged)], check=True)
     new_hash = sha(staged)
     installer = BUNDLE / 'BoCai/Install-OtisTX.ps1'
     text = installer.read_text(encoding='utf-8-sig')
@@ -103,7 +120,7 @@ def main():
                   wallpaperSha256='bf19a09a6a8ad232407c8d3291a2a9ffadd08270be2ee03e1007aa5092c11557',
                   changedEntries=changed, renamedPayload={'from': OLD, 'to': NEW}, payloadChecksumsVerified=count,
                   zip32Passed=True, zipCrcPassed=True, installerReferencesUpdated=True,
-                  phoneFlashed=False, backup=str(backup), updatedUtc=datetime.now(timezone.utc).isoformat())
+                  phoneFlashed=False, deployed=False, bundleArtifact=str(BUNDLE), backup=str(backup), updatedUtc=datetime.now(timezone.utc).isoformat())
     build_path = BUNDLE / 'BUILD-REPORT.json'
     build = json.loads(build_path.read_text(encoding='utf-8-sig'))
     build['romSha256'] = new_hash
@@ -125,11 +142,11 @@ def main():
     for entry in sums['files']:
         relative = entry['path'].replace('\\', '/')
         if relative.startswith('OtisTX-S9-EXP1/') or relative == 'tools/rom-properties-fix/Apply-Patch.ps1':
-            path = ROOT / relative
+            path = BUNDLE / Path(relative).relative_to('OtisTX-S9-EXP1') if relative.startswith('OtisTX-S9-EXP1/') else ROOT / relative
             entry['sha256'] = sha(path)
             for field in ('size', 'bytes'):
                 if field in entry: entry[field] = path.stat().st_size
-    write_json(sums_path, sums)
+    write_json(dist / 'ROOT-SHA256SUMS.json', sums)
     subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', str(ROOT / 'tools/Test-InstallerBundle.ps1'), '-BundleRoot', str(BUNDLE)], check=True)
     write_json(dist / 'ROM-BUILD.json', report)
     print(json.dumps(report, indent=2), flush=True)

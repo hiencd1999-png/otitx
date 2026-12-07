@@ -70,3 +70,7 @@ Baseline giao kèm có `verified_real_mode=false`, không có trusted template. 
 ## Giới hạn và phần nối vào ROM
 
 Xem [ROM-INTEGRATION.md](ROM-INTEGRATION.md) và [V1-SCOPE.md](V1-SCOPE.md). Phần còn lại phụ thuộc source ROM khớp starlte: ProfileService lifecycle/Binder, quyền và SELinux, provider adapters, xử lý trường cache sớm, nền Real Device Mode thật và nghiệm thu boot. Manager APK thuộc bước phát triển tiếp theo.
+
+## Quy trình build hiện tại
+
+Các ghi chú triển khai ở trên mô tả bản phát hành lịch sử. Quy trình mới tách build khỏi triển khai; xem [hướng dẫn build và phát hành](../../docs/BUILD-AND-RELEASE.md). Dependency được nhập vào `dependencies/` theo lock; không lấy SDK hoặc thư viện từ cache `work/`.

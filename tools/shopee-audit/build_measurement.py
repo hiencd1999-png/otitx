@@ -1,48 +1,25 @@
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 """Build the isolated, permission-free measurement APK using existing local SDK tools."""
 import hashlib
 import json
 import pathlib
 import subprocess
 import zipfile
-import urllib.request
-import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SOURCE = ROOT / 'measurement'
 WORK = ROOT / 'work/measurement'
-TOOLS = pathlib.Path('D:/[12]-Pchanger-S9-4.4/pchanger-extended/build-tools')
-JAVA = pathlib.Path('C:/Program Files/BellSoft/LibericaJDK-11-Full/bin')
+TOOLS = build_tools()
+JAVA = java_bin()
 SDK = TOOLS / 'android-build-tools-34/android-14'
-ANDROID = WORK / 'sdk/android.jar'
+ANDROID = Path(__file__).resolve().parents[2] / 'dependencies/android-sdk/platforms/android-35/android.jar'
 
 
 def ensure_sdk():
-    if ANDROID.exists():
-        metadata = json.loads((ANDROID.parent / 'SOURCE.json').read_text())
-        assert hashlib.sha256(ANDROID.read_bytes()).hexdigest() == metadata['androidJarSha256']
-        return
-    repository = 'https://dl.google.com/android/repository/repository2-1.xml'
-    raw = urllib.request.urlopen(repository, timeout=30).read()
-    node = next(x for x in ET.fromstring(raw) if x.tag.endswith('remotePackage') and x.attrib.get('path') == 'platforms;android-35')
-    archive = node.find('archives/archive/complete')
-    url = 'https://dl.google.com/android/repository/' + archive.findtext('url')
-    expected = archive.findtext('checksum')
-    ANDROID.parent.mkdir(parents=True, exist_ok=True)
-    path = ANDROID.parent / 'platform.zip'
-    print('Downloading official SDK Platform 35', flush=True)
-    with urllib.request.urlopen(url, timeout=30) as response, path.open('wb') as target:
-        while True:
-            chunk = response.read(1024 * 1024)
-            if not chunk:
-                break
-            target.write(chunk)
-    assert path.stat().st_size == int(archive.findtext('size'))
-    assert hashlib.sha1(path.read_bytes()).hexdigest() == expected
-    with zipfile.ZipFile(path) as sdk:
-        name = next(x for x in sdk.namelist() if x.endswith('/android.jar'))
-        ANDROID.write_bytes(sdk.read(name))
-    (ANDROID.parent / 'SOURCE.json').write_text(json.dumps(dict(repository=repository, url=url,
-        archiveSha1=expected, androidJarSha256=hashlib.sha256(ANDROID.read_bytes()).hexdigest()), indent=2))
+    dependency('android-sdk/platforms/android-35/android.jar')
 
 
 def run(*args):

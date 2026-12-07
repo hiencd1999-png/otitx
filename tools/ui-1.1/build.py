@@ -1,10 +1,13 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib,json,shutil,subprocess,zipfile
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
-JAVA=Path(r'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin')
-TOOLS=Path(r'D:\[12]-Pchanger-S9-4.4\pchanger-extended\build-tools')
+JAVA = java_bin()
+TOOLS = build_tools()
 WORK=HERE/'work';DIST=HERE/'dist'
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -20,7 +23,7 @@ def main():
     source=WORK/('before-'+sha(app)+'.jar')
     if not source.exists():shutil.copy2(app,source)
     classes=WORK/'classes';classes.mkdir(exist_ok=True)
-    cp=';'.join(map(str,[source,ROOT/'data/lib/*',TOOLS/'asm-9.7.1.jar',TOOLS/'asm-tree-9.7.1.jar']))
+    cp=';'.join(map(str,[source,runtime_libs(),TOOLS/'asm-9.7.1.jar',TOOLS/'asm-tree-9.7.1.jar']))
     run(JAVA/'javac.exe','--release','11','-encoding','UTF-8','-cp',cp,'-d',classes,*HERE.glob('*.java'))
     run(JAVA/'java.exe','-cp',str(classes)+';'+cp,'PatchRendering',source,classes)
     replacements={p.relative_to(classes).as_posix():p.read_bytes() for p in classes.rglob('*.class')
@@ -41,11 +44,11 @@ def main():
         assert set(changed)=={manifest,css,'com/example/fxproject/HelloApplication.class','com/example/fxproject/ext/OriginalLauncher.class','com/example/fxproject/ext/DesktopIdentity.class','com/example/fxproject/ext/ShopeeLinkUi.class'},changed
         added=[n for n in new.namelist() if n not in old.namelist()]
         assert added==['com/example/fxproject/ext/UiRendering.class'],added
-    test_cp=str(target)+';'+str(classes)+';'+str(ROOT/'data/lib/*')
+    test_cp=str(target)+';'+str(classes)+';'+str(runtime_libs())
     log=run(JAVA/'java.exe','-Xverify:all','-Dprism.order=sw','-Dprism.verbose=true','-cp',test_cp,'RenderingTest',target,DIST/'UI-1.1.png')
     assert 'com.sun.prism.sw.SWPipeline' in log,'Software pipeline was not initialized'
     (DIST/'RENDERING-TEST.log').write_text(log,encoding='utf-8')
-    run(JAVA/'java.exe','-Xverify:all','-Dprism.order=sw','-cp',str(target)+';'+str(ROOT/'tools/shopee-link/work/classes')+';'+str(ROOT/'data/lib/*'),'com.example.fxproject.ext.ShopeeLinkTest')
+    run(JAVA/'java.exe','-Xverify:all','-Dprism.order=sw','-cp',str(target)+';'+str(ROOT/'tools/shopee-link/work/classes')+';'+str(runtime_libs()),'com.example.fxproject.ext.ShopeeLinkTest')
     result={'version':'1.1','sourceSha256':sha(source),'jarSha256':sha(target),'changedExistingEntries':changed,'addedEntries':added,'renderer':'sw','mainStageStyle':'UNDECORATED','mainRootCache':False,'deployed':False,'tests':'RenderingTest + ShopeeLinkTest passed'}
     (DIST/'BUILD.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps(result,indent=2))

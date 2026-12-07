@@ -3,15 +3,20 @@ from pathlib import Path
 import json
 import subprocess
 import sys
+import os
+import shutil
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def verify(bundle, expected=None):
-    result = subprocess.run(['powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+    shell = os.environ.get('OTISTX_POWERSHELL') or shutil.which('pwsh') or 'powershell.exe'
+    env = os.environ.copy()
+    env.pop('PSModulePath', None)
+    result = subprocess.run([shell, '-NoProfile', '-ExecutionPolicy', 'Bypass',
                              '-File', str(ROOT / 'tools/Test-InstallerBundle.ps1'),
                              '-BundleRoot', str(bundle)], capture_output=True, text=True,
-                            errors='replace')
+                            errors='replace', env=env)
     output = result.stdout + result.stderr
     if expected is None:
         assert result.returncode == 0, output

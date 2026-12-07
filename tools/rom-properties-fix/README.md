@@ -15,3 +15,7 @@ JAR riêng ở `dist/OtisTX-changer-properties-fix.jar`; kết quả kiểm tra 
 Đã phát hành [ZIP tool](../../release/OtisTX-changer-1.1-Tool.zip) và [ZIP bộ cài ROM riêng](../../release/OtisTX-S9-EXP1-ROM-Setup.zip) với các bản sửa đã tích hợp. CRC, hash từng file, Java, launcher và kiểm tra bộ cài sau giải nén đều đạt; xem `release/RELEASE.json` và file `.zip.sha256` cạnh ZIP.
 
 Đã kiểm tra script commit thật và bản bọc CheckedShell trên file giả lập: xóa đủ namespace, giữ byte các dòng khác và inode, chạy lặp lại, thiếu file product, thiếu file bắt buộc và lỗi sed. Đã kiểm tra updater từ chối JAR sai hash, giữ bản cũ, cập nhật checksum và chạy lại an toàn. Kiểm tra JVM, tương thích Change/View và hồi quy lỗi Backup B7 đều đạt. Chưa chạy Change bằng bản sửa trên điện thoại.
+
+## Quy trình build hiện tại
+
+Các ghi chú triển khai ở trên mô tả bản phát hành lịch sử. Quy trình mới tách build khỏi triển khai; xem [hướng dẫn build và phát hành](../../docs/BUILD-AND-RELEASE.md). Dependency được nhập vào `dependencies/` theo lock; không lấy SDK hoặc thư viện từ cache `work/`.

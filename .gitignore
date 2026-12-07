@@ -17,3 +17,13 @@
 /OtisTX-S9-EXP1/BoCai/adb/
 /release/*.zip
 /runtime/
+
+# Verified dependencies are imported locally; commit only the lock and importer.
+/dependencies/runtime-lib/
+/dependencies/build-tools/
+/dependencies/android-sdk/
+/dependencies/local.json
+/build/
+
+# Release archives, staging trees and generated manifests are output only.
+/release/

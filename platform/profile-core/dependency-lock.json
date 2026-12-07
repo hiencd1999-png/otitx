@@ -1,14 +1,14 @@
 {
   "gson": {
-    "path": "data/lib/gson-2.10.1.jar",
+    "path": "dependencies/runtime-lib/gson-2.10.1.jar",
     "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
     "source": "Existing local project dependency; no network install"
   },
   "androidSdk": {
-    "path": "tools/shopee-audit/work/measurement/sdk/android.jar",
+    "path": "dependencies/android-sdk/platforms/android-35/android.jar",
     "api": 35,
     "sha256": "aec874bb691a604a64b93c907b65c26bcc1311050e09413cf050bc5bd9e68488",
-    "source": "Official SDK platform archive provenance in tools/shopee-audit/work/measurement/sdk/SOURCE.json",
+    "source": "dependencies/lock.json androidSdkProvenance",
     "limitation": "Compile check only; API32 platform build still required"
   }
 }

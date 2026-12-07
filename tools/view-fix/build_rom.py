@@ -1,5 +1,8 @@
 """Build an exact-baseline Shopee capture patch and its recovery rollback ZIP."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib
 import json
 import re
@@ -9,8 +12,8 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 WORK = HERE / 'work'
 DIST = HERE / 'dist'
-TOOLS = Path(r'D:\[12]-Pchanger-S9-4.4\pchanger-extended\build-tools')
-JAVA = Path(r'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin\java.exe')
+TOOLS = build_tools()
+JAVA = java_bin() / 'java.exe'
 BASE_SHA = '50189effb34bdb24200b79e5782967c1b3e9b407c653fb53e66118ec59864328'
 CLASS = 'com/android/server/wm/WindowState.smali'
 CP = ';'.join(str(TOOLS / n) for n in [

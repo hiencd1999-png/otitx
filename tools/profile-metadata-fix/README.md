@@ -27,3 +27,7 @@ ROM mới đổi tên entry ảnh, sửa `manifest.tsv`, `SHA256SUMS`, script c�
 `dist/ROM-BUILD.json`: CRC/ZIP32, 54 checksum payload và phạm vi thay đổi ROM. `test_rom.py` chạy script visual-defaults thật, kiểm ảnh thiếu trước khi ghi property, đường dẫn mới và tính lặp lại. `Test-VisualBackend.ps1` chỉ nạp hàm kiểm tra thật, giả lập phản hồi đọc để thử đường dẫn đúng/sai, component và checksum.
 
 Dựng PC từ JAR nền có bản sửa Elixir: `python tools/profile-metadata-fix/build_pc.py`. Dựng ROM từ ROM nền trước thay đường dẫn: `python tools/profile-metadata-fix/build_rom.py`. Các script từ chối baseline khác dự kiến; không chạy lặp trên artifact đã vá. ZIP đầy đủ được tạo bằng `python tools/package-release.py`.
+
+## Quy trình build hiện tại
+
+Các ghi chú triển khai ở trên mô tả bản phát hành lịch sử. Quy trình mới tách build khỏi triển khai; xem [hướng dẫn build và phát hành](../../docs/BUILD-AND-RELEASE.md). Dependency được nhập vào `dependencies/` theo lock; không lấy SDK hoặc thư viện từ cache `work/`.

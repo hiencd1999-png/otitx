@@ -1,4 +1,7 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -8,8 +11,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-JAVA = Path(r'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin')
-ASM = Path(r'D:\[12]-Pchanger-S9-4.4\pchanger-extended\build-tools')
+JAVA = java_bin()
+ASM = build_tools()
 CLASS = 'com/example/fxproject/ext/RecoveryTransaction.class'
 
 
@@ -31,15 +34,15 @@ def main():
     classes = work / 'classes'
     classes.mkdir(parents=True, exist_ok=True)
     dist.mkdir(exist_ok=True)
-    app = ROOT / 'data/app/OtisTX-changer.jar'
+    app = source_jar(ROOT / 'data/app/OtisTX-changer.jar')
     source_hash = sha(app)
     previous = json.loads((ROOT / 'tools/rom-properties-fix/dist/BUILD.json').read_text(encoding='utf-8-sig'))
-    assert previous['deployed'] and source_hash == previous['jarSha256'], 'Expected the deployed properties fix as baseline'
+    assert source_hash == previous['jarSha256'], 'Expected the verified properties-fix artifact as baseline'
     source = work / ('before-' + source_hash + '.jar')
     if not source.exists():
         shutil.copy2(app, source)
     assert sha(source) == source_hash
-    cp = ';'.join(map(str, [source, ROOT / 'data/lib/*', ASM / 'asm-9.7.1.jar', ASM / 'asm-tree-9.7.1.jar']))
+    cp = ';'.join(map(str, [source, runtime_libs(), ASM / 'asm-9.7.1.jar', ASM / 'asm-tree-9.7.1.jar']))
     run(JAVA / 'javac.exe', '--release', '11', '-encoding', 'UTF-8', '-cp', cp, '-d', classes, *HERE.glob('*.java'))
     run(JAVA / 'java.exe', '-cp', str(classes) + ';' + cp, 'PatchMetadata', source, classes, HERE / 'normalize.sh')
     target = dist / 'OtisTX-changer-metadata-fix.jar'
@@ -55,27 +58,21 @@ def main():
     tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', test_cp, 'ProfileGuardTest', raw, checked)
     tests += run(JAVA / 'java.exe', '-Xverify:all', '-cp', test_cp, 'MetadataSnapshotTest')
     for script in (raw, checked):
-        tests += run('python', HERE / 'test_metadata.py', script)
-        tests += run('python', ROOT / 'tools/rom-properties-fix/test_properties.py', script)
-    tests += run('python', ROOT / 'tools/rom-properties-fix/test_deploy.py')
-    tests += run('python', ROOT / 'tools/change-fix/test_compat.py', target, target)
-    tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', str(target) + ';' + str(ROOT / 'tools/backup-fix/work/classes') + ';' + str(ROOT / 'data/lib/*'),
+        tests += run(sys.executable, HERE / 'test_metadata.py', script)
+        tests += run(sys.executable, ROOT / 'tools/rom-properties-fix/test_properties.py', script)
+    tests += run(sys.executable, ROOT / 'tools/rom-properties-fix/test_deploy.py')
+    tests += run(sys.executable, ROOT / 'tools/change-fix/test_compat.py', target, target)
+    tests += run(JAVA / 'java.exe', '-Xverify:all', '-Dfile.encoding=UTF-8', '-cp', str(target) + ';' + str(ROOT / 'tools/backup-fix/work/classes') + ';' + str(runtime_libs()),
                  'com.example.fxproject.ext.BackupOutputTest', ROOT / 'tools/backup-fix/fixtures/twrp-data-backup.txt')
     (dist / 'PC-TESTS.log').write_text(tests, encoding='utf-8')
     assert sha(app) == source_hash
     target_hash = sha(target)
-    pending = app.with_name('OtisTX-changer-properties.pending.jar')
-    shutil.copy2(target, pending)
-    assert sha(pending) == target_hash
-    report = dict(sourceSha256=source_hash, jarSha256=target_hash, jarArtifact=str(target), deployed=False, staged=True,
+    report = dict(sourceSha256=source_hash, jarSha256=target_hash, jarArtifact=str(target), deployed=False, staged=False,
                   changedEntries=[CLASS], namespacesRemoved=['org.elixir.*', 'ro.elixir.*'],
                   socManufacturerMapping=True, neutralWallpaperPath='/product/etc/wallpaper.png',
                   snapshotIncludesProduct=True, snapshotIncludesWallpaper=True, deviceRetested=False,
                   tests='PC-TESTS.log', updatedUtc=datetime.now(timezone.utc).isoformat())
     (dist / 'BUILD.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
-    record = dict(sourceSha256=source_hash, jarSha256=target_hash, buildReport='tools/profile-metadata-fix/dist/BUILD.json')
-    (app.parent / 'properties-pending.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
-    run('powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ROOT / 'tools/rom-properties-fix/Apply-Patch.ps1', '-ApplyPending')
     print((dist / 'BUILD.json').read_text(encoding='utf-8-sig'))
 
 

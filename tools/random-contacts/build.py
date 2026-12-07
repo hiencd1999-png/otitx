@@ -1,10 +1,13 @@
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import hashlib,json,shutil,subprocess,zipfile
 
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent.parent
-TOOLS=Path(r'D:\[12]-Pchanger-S9-4.4\pchanger-extended\build-tools')
-JAVA=Path(r'C:\Program Files\BellSoft\LibericaJDK-11-Full\bin')
+TOOLS = build_tools()
+JAVA = java_bin()
 WORK=HERE/'work';DIST=HERE/'dist'
 WORK.mkdir(exist_ok=True);DIST.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -37,7 +40,7 @@ def main():
  run(JAVA/'java.exe','-jar',sdk/'lib/apksigner.jar','sign','--ks',key,'--ks-pass','pass:android','--out',runtime,aligned)
  run(JAVA/'java.exe','-jar',sdk/'lib/apksigner.jar','verify','--verbose',runtime)
  classes=WORK/'pc-classes';classes.mkdir(exist_ok=True)
- cp=';'.join(map(str,[source,ROOT/'data/lib/*',TOOLS/'asm-9.7.1.jar',TOOLS/'asm-tree-9.7.1.jar']))
+ cp=';'.join(map(str,[source,runtime_libs(),TOOLS/'asm-9.7.1.jar',TOOLS/'asm-tree-9.7.1.jar']))
  replacements={}
  if not helper_only:
   run(JAVA/'javac.exe','--release','11','-encoding','UTF-8','-cp',cp,'-d',classes,HERE/'SyntheticContacts.java',HERE/'PatchContacts.java')

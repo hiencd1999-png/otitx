@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "runtime-lib/annotations-24.0.1.jar": {
+      "sha256": "61666dbce7e42e6c85b43c04fcfb8293a21dcb55b3c80e869270ce42c01a6b35",
+      "bytes": 30651,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/annotations-31.5.1.jar": {
+      "sha256": "b25995fa7b220d35fbb8e325df071f8291691bfbaff9734c98e38f45ec2a73ee",
+      "bytes": 11068,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/bcpkix-jdk18on-1.78.1.jar": {
+      "sha256": "4b48ea084e5232b9d79ebca1887b9de037b124931807cd60710748c2aee08cc9",
+      "bytes": 1125173,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/bcprov-jdk18on-1.78.1.jar": {
+      "sha256": "add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7",
+      "bytes": 8324412,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/bcutil-jdk18on-1.78.1.jar": {
+      "sha256": "d9fa56f97b0f761ce3bc8d9d74c5d7137a987bf5bd3abfe1003f9bafa45a1d2f",
+      "bytes": 705135,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/checker-qual-3.33.0.jar": {
+      "sha256": "e316255bbfcd9fe50d165314b85abb2b33cb2a66a93c491db648e498a82c2de1",
+      "bytes": 223979,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/common-31.5.1.jar": {
+      "sha256": "064cb2b0ee064d7144d3279a8a38b2b47fa834e1a9fb08aad2b1d215779880b9",
+      "bytes": 578131,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/commons-codec-1.15.jar": {
+      "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
+      "bytes": 353793,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/commons-compress-1.26.2.jar": {
+      "sha256": "9168a03141d8fc7eda21a2360d83cc0412bcbb1d6204d992bd48c2573cb3c6b8",
+      "bytes": 1083634,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/commons-io-2.16.1.jar": {
+      "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f",
+      "bytes": 508826,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/commons-lang3-3.14.0.jar": {
+      "sha256": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c",
+      "bytes": 657952,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/controlsfx-11.1.2.jar": {
+      "sha256": "779cb5e37cc12273f2992d97d4a63408bed600259a325fe39941e78bbff00f59",
+      "bytes": 1378379,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/ddmlib-31.5.1.jar": {
+      "sha256": "c571c0224fe3e7e6607196d95cc3142fdc19f013e8f1510f68c7b4a686c53809",
+      "bytes": 671651,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/error_prone_annotations-2.18.0.jar": {
+      "sha256": "9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae",
+      "bytes": 16017,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/failureaccess-1.0.1.jar": {
+      "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26",
+      "bytes": 4617,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/gson-2.10.1.jar": {
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593",
+      "bytes": 283367,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/guava-32.0.1-jre.jar": {
+      "sha256": "bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5",
+      "bytes": 3037368,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/http-20070405.jar": {
+      "sha256": "e37f1e91203e4f56d265e66e9eb42f6802e6258bf2860bf48c603175abfdbade",
+      "bytes": 81798,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/j2objc-annotations-2.8.jar": {
+      "sha256": "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed",
+      "bytes": 9301,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-base-11.0.2-win.jar": {
+      "sha256": "612f5f2e4a683848654f39ab90664770a8d49b3d3ab9c231d47bbcab6a2cce63",
+      "bytes": 750047,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-base-11.0.2.jar": {
+      "sha256": "1f2f88898f54f1a29e2b58caaeb0a11050598a07524f296cd9aef6c00bb93d0f",
+      "bytes": 302,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-controls-11.0.2-win.jar": {
+      "sha256": "2abbc62d9b2830d46997531ec404bb2fae1176604ff2b19eb716a3b33eadc527",
+      "bytes": 2511137,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-controls-11.0.2.jar": {
+      "sha256": "60106c2cf52a7f31eca1b8d08a952cf4b93b5b1d85492a755e97a0808a69ff9a",
+      "bytes": 306,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-fxml-11.0.2-win.jar": {
+      "sha256": "f46dffcf9ffc477a98cb64954fd906852df2faf3d3b428c06d1396d5c8949707",
+      "bytes": 127395,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-fxml-11.0.2.jar": {
+      "sha256": "ca22d230125e44bbcf98c0c159bd2c6668b1ea4195f233f52621d30013eb2432",
+      "bytes": 302,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-graphics-11.0.2-win.jar": {
+      "sha256": "853109f747709bc31e9298baf531c84dbda1764fe24533390635aa4049cfb29b",
+      "bytes": 6024207,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-graphics-11.0.2.jar": {
+      "sha256": "dee900a186a70bae8266845c56b03ad9a24e697cb52ba3da421c6049089b3638",
+      "bytes": 306,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-media-11.0.2-win.jar": {
+      "sha256": "894ed28a5e741c0b452f5994cada93ebead2dc0a66102d02216dc8f7674df211",
+      "bytes": 1084037,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-media-11.0.2.jar": {
+      "sha256": "6ee2e8b3c931dbb98d98bb95aa82033fdb6f43cdfd569e60613db5834629d025",
+      "bytes": 303,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-web-11.0.2-win.jar": {
+      "sha256": "19ff409c8ba90c3541e561c8c18257c22df655dab4822083c203a127b4582196",
+      "bytes": 25451932,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javafx-web-11.0.2.jar": {
+      "sha256": "0439b4bd6c5e7e1363d08bac447c634e474022b36d24787d53e4ced3023833b9",
+      "bytes": 301,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/javax.annotation-api-1.2.jar": {
+      "sha256": "5909b396ca3a2be10d0eea32c74ef78d816e1b4ead21de1d78de1f890d033e04",
+      "bytes": 26366,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/jna-5.14.0.jar": {
+      "sha256": "34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6",
+      "bytes": 1878533,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/jna-platform-5.14.0.jar": {
+      "sha256": "ae4caceb3840730c2537f9b7fb55a01baba580286b4122951488bcee558c2449",
+      "bytes": 1369287,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/json-20230227.jar": {
+      "sha256": "9ed26791dc2d8629fdf8a207f1aebadcb50d641be637664310ef51c0f73e269b",
+      "bytes": 72591,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/jsr305-3.0.2.jar": {
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "bytes": 19936,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/kotlin-stdlib-1.9.20.jar": {
+      "sha256": "28a35bcdff46d864f80f346a617e486284b208d17378c41900dfb1de95a90e6c",
+      "bytes": 1718949,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/kotlin-stdlib-jdk7-1.9.20.jar": {
+      "sha256": "c5451d67a27f33afd09913c67e1ceba3897ae70884b24ef0ff71157e55b60865",
+      "bytes": 966,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/kotlin-stdlib-jdk8-1.9.20.jar": {
+      "sha256": "f833fcc94f0bb1c31b9e78bd4bda7ea23f579ff3408ae1a94e2eb5747086a2ab",
+      "bytes": 972,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/kxml2-2.3.0.jar": {
+      "sha256": "f264dd9f79a1fde10ce5ecc53221eff24be4c9331c830b7d52f2f08a7b633de2",
+      "bytes": 43858,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": {
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+      "bytes": 2199,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/maven-artifact-3.9.0.jar": {
+      "sha256": "6b9ccefae6a2c56bc296ab22adde7f67c6ad84d664cd8dcd6ecb8d615111c5cc",
+      "bytes": 58505,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/maven-model-3.9.0.jar": {
+      "sha256": "8dd41e5f0a5c97194594d589a0005ae1c6cd827163da396c9fcd1cdcf189c6b1",
+      "bytes": 217438,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/maven-plugin-annotations-3.8.1.jar": {
+      "sha256": "cf8503731d07ce6eeab979441068497b2f8b0d895b38619b4e4c27bfb90ab3c6",
+      "bytes": 13868,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/maven-plugin-api-3.9.0.jar": {
+      "sha256": "9a67d314d17cb9b94e951f6a3514f21b4aa77f614f719fa8a7bd2708c079ba79",
+      "bytes": 47267,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/org.eclipse.sisu.inject-0.3.5.jar": {
+      "sha256": "c5994010bcdce1d2bd603a4d50c47191ddbd7875d1157b23aaa26d33c82fda13",
+      "bytes": 379348,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/org.eclipse.sisu.plexus-0.3.5.jar": {
+      "sha256": "7e4c61096d70826f20f7a7d55c59a5528e7aa5ad247ee2dfe544e4dd25f6a784",
+      "bytes": 205307,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/plexus-classworlds-2.6.0.jar": {
+      "sha256": "52f77c5ec49f787c9c417ebed5d6efd9922f44a202f217376e4f94c0d74f3549",
+      "bytes": 52873,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/plexus-component-annotations-1.5.5.jar": {
+      "sha256": "4df7a6a7be64b35bbccf60b5c115697f9ea3421d22674ae67135dde375fcca1f",
+      "bytes": 4211,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/plexus-utils-3.4.2.jar": {
+      "sha256": "f957f13604ea1686de805801862f339dbbb6eab9a66f9cc7e4a5c5b27e4fcecc",
+      "bytes": 267326,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/protobuf-java-3.22.3.jar": {
+      "sha256": "59d388ea6a2d2d76ae8efff7fd4d0c60c6f0f464c3d3ab9be8e5add092975708",
+      "bytes": 1676712,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/slf4j-api-1.7.36.jar": {
+      "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0",
+      "bytes": 41125,
+      "origin": "runtime-lib"
+    },
+    "runtime-lib/sqlite-jdbc-3.45.3.0.jar": {
+      "sha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55",
+      "bytes": 13513352,
+      "origin": "runtime-lib"
+    },
+    "build-tools/android-4.1.1.4.jar": {
+      "sha256": "84072541cbb711eff89f7277100ff854929a446dba7ceb1b195c340e0b4fd3cb",
+      "bytes": 12947757,
+      "origin": "build-tools"
+    },
+    "build-tools/antlr-2.7.7.jar": {
+      "sha256": "88fbda4b912596b9f56e8e12e580cc954bacfb51776ecfddd3e18fc1cf56dc4c",
+      "bytes": 445288,
+      "origin": "build-tools"
+    },
+    "build-tools/antlr-3.5.2.jar": {
+      "sha256": "5ac36c2acfb0a0f3d37dafe20b5b570f2643e2d000c648d44503c2738be643df",
+      "bytes": 1153819,
+      "origin": "build-tools"
+    },
+    "build-tools/antlr-runtime-3.5.2.jar": {
+      "sha256": "ce3fc8ecb10f39e9a3cddcbb2ce350d272d9cd3d0b1e18e6fe73c3b9389c8734",
+      "bytes": 167761,
+      "origin": "build-tools"
+    },
+    "build-tools/asm-9.7.1.jar": {
+      "sha256": "8cadd43ac5eb6d09de05faecca38b917a040bb9139c7edeb4cc81c740b713281",
+      "bytes": 126093,
+      "origin": "build-tools"
+    },
+    "build-tools/asm-tree-9.7.1.jar": {
+      "sha256": "9929881f59eb6b840e86d54570c77b59ce721d104e6dfd7a40978991c2d3b41f",
+      "bytes": 51939,
+      "origin": "build-tools"
+    },
+    "build-tools/baksmali-2.5.2.jar": {
+      "sha256": "1ed236266d7dc4907aade0b19a34f77efac25342b63c8ace52e579039941b389",
+      "bytes": 123309,
+      "origin": "build-tools"
+    },
+    "build-tools/dexlib2-2.5.2.jar": {
+      "sha256": "5a5c8982d8bd7d6e3bb1a0713049e3c78b719ec32b20f6b619885cec30a0dd61",
+      "bytes": 1103473,
+      "origin": "build-tools"
+    },
+    "build-tools/guava-27.1-android.jar": {
+      "sha256": "686404f2d1d4d221911f96bd627ff60dac2226a5dfa6fb8ba517073eb97ec0ef",
+      "bytes": 2603938,
+      "origin": "build-tools"
+    },
+    "build-tools/jcommander-1.64.jar": {
+      "sha256": "156be736199c990321d9ff77090b199629cfc9865e2d6c13f7cd291bb1641817",
+      "bytes": 65585,
+      "origin": "build-tools"
+    },
+    "build-tools/r8-8.3.37.jar": {
+      "sha256": "59753e70a74f918389cc87f1b7d66b5c0862932559167425708ded159e3de439",
+      "bytes": 16628796,
+      "origin": "build-tools"
+    },
+    "build-tools/smali-2.5.2.jar": {
+      "sha256": "136c5c4653d6531bd7b6f10f35f8691cb96432e727d30b4d5579826ee01e9419",
+      "bytes": 300080,
+      "origin": "build-tools"
+    },
+    "build-tools/smali-3.0.9.jar": {
+      "sha256": "98e917b1b1e4f5aa48e74c97fee786645725e9b79e9842e3d7e50f65896553f1",
+      "bytes": 313205,
+      "origin": "build-tools"
+    },
+    "build-tools/smali-baksmali-3.0.9.jar": {
+      "sha256": "e7d0166945565a87f3997d1aea8779202dbb6cb0585a39ee20bab8a2f5ba87f6",
+      "bytes": 132972,
+      "origin": "build-tools"
+    },
+    "build-tools/smali-dexlib2-3.0.9.jar": {
+      "sha256": "8b547506f62f91d74b70f4beb4989b99e1ff61fc50b2525e9796ca35f0a351dc",
+      "bytes": 1194123,
+      "origin": "build-tools"
+    },
+    "build-tools/smali-util-3.0.9.jar": {
+      "sha256": "4673762894ba4156081fc5c642f74d6e78aef8b1a9c7702d691e3171d8cc1153",
+      "bytes": 33331,
+      "origin": "build-tools"
+    },
+    "build-tools/stringtemplate-3.2.1.jar": {
+      "sha256": "f66ce72e965e5301cb0f020e54d2ba6ad76feb91b3cbfc30dbbf00c06a6df6d7",
+      "bytes": 148627,
+      "origin": "build-tools"
+    },
+    "build-tools/util-2.5.2.jar": {
+      "sha256": "4f580a9cff3ebb83cb3fd20bec88e37e4f183796ca652732992611620282daea",
+      "bytes": 27118,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/aapt.exe": {
+      "sha256": "2a9bd1798d3841c7592d995c87fd1fb92397cdb700f076c51b9e9e722f9eb82c",
+      "bytes": 1644312,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/aapt2.exe": {
+      "sha256": "4c7300d84054aa5e970323166cd078c88cf653110e15a30fbe9f8fe55a6857c0",
+      "bytes": 4566296,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/aarch64-linux-android-ld.exe": {
+      "sha256": "5c7847596d256c5baeb406d3dcdd70e50e45c059b81b01cb6b673369099d47d2",
+      "bytes": 343,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/aidl.exe": {
+      "sha256": "680b26eba713feaf6ae5491ee673c9562312d1a0221fb460feb3c49e2b90730a",
+      "bytes": 3180824,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/arm-linux-androideabi-ld.exe": {
+      "sha256": "5c7847596d256c5baeb406d3dcdd70e50e45c059b81b01cb6b673369099d47d2",
+      "bytes": 343,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/bcc_compat.exe": {
+      "sha256": "0c1e854489ade5c7b6aada6acea0324c06e41ae7723938239d311545ae1e10f0",
+      "bytes": 250648,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/core-lambda-stubs.jar": {
+      "sha256": "f0404cf634498aec268ad9a3967b5ae8f0005280de0504e264a2a65b8f19745e",
+      "bytes": 15149,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/dexdump.exe": {
+      "sha256": "b8e063c3b5f3c5cf10e5a79f331e2cde0f6e2fb0379e91134883b2a4c18697ed",
+      "bytes": 986392,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/i686-linux-android-ld.exe": {
+      "sha256": "5c7847596d256c5baeb406d3dcdd70e50e45c059b81b01cb6b673369099d47d2",
+      "bytes": 343,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/lib/apksigner.jar": {
+      "sha256": "eefdd6aed9db9fb849e4c98a50d8741e19d1b674ba6547220bcb9c3ed152123a",
+      "bytes": 1034092,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/lib/d8.jar": {
+      "sha256": "d43c8a94c9b1f1da1a7cc49c32b81e8cee1708b37ee8b530a81a0688222b42c0",
+      "bytes": 14929869,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/lib64/libwinpthread-1.dll": {
+      "sha256": "209663f035fff9006041fd9d7fd08a42d263a8d703ee1a37446f47752976801c",
+      "bytes": 96536,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/libbcc.dll": {
+      "sha256": "da480e6b08866a0e4931217373f2befa13f451f9209af1abf65f71c8e8ffbc5e",
+      "bytes": 830232,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/libbcinfo.dll": {
+      "sha256": "8c5d1384277b343111130b85ce64ac5ec4d66b87cc59bc9defe1a3e71e19f0e1",
+      "bytes": 508184,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/libclang_android.dll": {
+      "sha256": "5aaeb95223b36fbadb8217cd9a8292311e3832b963b2b86aa2c370d808fb7a28",
+      "bytes": 17488664,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/libLLVM_android.dll": {
+      "sha256": "b6da386377bbdbcf62d0ae9035b613621c7b31ea11af04998303e6601e47bda6",
+      "bytes": 27229976,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/libwinpthread-1.dll": {
+      "sha256": "20186a2657ee3c17e5b7ee5654ac73b7d34b5d480380f7c80e02955ef3d772a8",
+      "bytes": 81176,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/lld-bin/libwinpthread-1.dll": {
+      "sha256": "c9e94cbd5e865f19a01af3a08403653a97662b2f5b65219f593287a03a4fd4d8",
+      "bytes": 95000,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/lld-bin/lld.exe": {
+      "sha256": "02ff6e1878ca145e5fc8c2292530b7904608aa904ac75a15261d1a6ac6dae4b3",
+      "bytes": 40506136,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/lld.exe": {
+      "sha256": "7c2dbdce112791d440650b6a271d09666d32e5cc67d5aeaafaf8224c558f28fa",
+      "bytes": 272152,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/llvm-rs-cc.exe": {
+      "sha256": "f7a330ce03534b7d4b42f78bd607aa695899ac13c4bdd0bb6e8a16aff7cd72c7",
+      "bytes": 1338136,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/mipsel-linux-android-ld.exe": {
+      "sha256": "5c7847596d256c5baeb406d3dcdd70e50e45c059b81b01cb6b673369099d47d2",
+      "bytes": 343,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/NOTICE.txt": {
+      "sha256": "e127800bf0793cd221cd84c0e53604f0920c782bd55ea5017a2f7f945cb85b29",
+      "bytes": 1045030,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/renderscript/lib/androidx-rs.jar": {
+      "sha256": "174eb53df52a9cca7bf9c396ba93bf4ac0262a48f2a1375f626efddf405d4666",
+      "bytes": 155117,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/renderscript/lib/renderscript-v8.jar": {
+      "sha256": "2b03606a16921f0b5a7fcba011aeb6259a699c05699a5a5bd7180eb3c0a765b0",
+      "bytes": 156575,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/runtime.properties": {
+      "sha256": "5c317bc7dfb52abf6e18b49ee439864869c1359f38c265fd7966b1e03578785d",
+      "bytes": 17,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/source.properties": {
+      "sha256": "c727885baf3695c8fe4fbe566f092e8e114c6cee35ecb9fa95a7ff2ef058de04",
+      "bytes": 63,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/split-select.exe": {
+      "sha256": "5cd3fa55df025856efb34089a37ef65f254af8752154576615321bbb39dc663d",
+      "bytes": 1589016,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/x86_64-linux-android-ld.exe": {
+      "sha256": "5c7847596d256c5baeb406d3dcdd70e50e45c059b81b01cb6b673369099d47d2",
+      "bytes": 343,
+      "origin": "build-tools"
+    },
+    "build-tools/android-build-tools-34/android-14/zipalign.exe": {
+      "sha256": "0876c4652cd53d794a89e091be400ecb03d47c5209a82253c17834fbbd17f8a0",
+      "bytes": 817432,
+      "origin": "build-tools"
+    },
+    "android-sdk/platforms/android-35/android.jar": {
+      "sha256": "aec874bb691a604a64b93c907b65c26bcc1311050e09413cf050bc5bd9e68488",
+      "bytes": 27127997,
+      "origin": "android-sdk"
+    }
+  },
+  "androidSdkProvenance": {
+    "repository": "https://dl.google.com/android/repository/repository2-1.xml",
+    "url": "https://dl.google.com/android/repository/platform-35-ext15_r01.zip",
+    "archiveSha1": "ce757091f933b7ac646bf197ce8957cc73b95614",
+    "androidJarSha256": "aec874bb691a604a64b93c907b65c26bcc1311050e09413cf050bc5bd9e68488"
+  }
+}

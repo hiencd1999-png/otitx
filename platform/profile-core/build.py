@@ -1,5 +1,8 @@
 """Offline build and meaningful core tests. Never deploys, patches ROMs, or contacts ADB."""
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
 import datetime
 import hashlib
 import json
@@ -33,12 +36,12 @@ def main():
     classes, tests, android_classes = run / 'core', run / 'tests', run / 'android'
     for folder in (classes, tests, android_classes):
         folder.mkdir()
-    javac = shutil.which('javac')
-    java = shutil.which('java')
+    javac = java_bin() / 'javac.exe'
+    java = java_bin() / 'java.exe'
     if not javac or not java:
         raise RuntimeError('A local JDK is required')
-    gson = ROOT / 'data/lib/gson-2.10.1.jar'
-    sdk = ROOT / 'tools/shopee-audit/work/measurement/sdk/android.jar'
+    gson = dependency('runtime-lib/gson-2.10.1.jar')
+    sdk = dependency('android-sdk/platforms/android-35/android.jar')
     lock = json.loads((HERE / 'dependency-lock.json').read_text(encoding='utf-8'))
     assert digest(gson) == lock['gson']['sha256'], 'Local Gson differs from reviewed dependency'
     assert digest(sdk) == lock['androidSdk']['sha256'], 'Local Android SDK differs from reviewed compile reference'
@@ -104,6 +107,10 @@ def main():
             entry = zipfile.ZipInfo('platform/profile-core/' + file.relative_to(HERE).as_posix(), (2026, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(entry, file.read_bytes())
+        for relative in ('tools/build_support.py', 'dependencies/lock.json', 'dependencies/import-local.py', 'dependencies/README.md'):
+            entry = zipfile.ZipInfo(relative, (2026, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(entry, (ROOT / relative).read_bytes())
     with zipfile.ZipFile(bundle) as archive:
         assert archive.testzip() is None
     (out / (bundle.name + '.sha256')).write_text(digest(bundle) + '  ' + bundle.name + '\n', encoding='ascii')
