@@ -1,0 +1,103 @@
+{
+  "rom_sha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa",
+  "singleEntryPoint": "CaiDatSach.bat",
+  "files": [
+    {
+      "path": "BUILD-REPORT.json",
+      "size": 9934,
+      "sha256": "3bec185936feda362d0b3f4898eef336b1d53fef461881f504af8a08b81ec843"
+    },
+    {
+      "path": "BoCai/Install-OtisTX.ps1",
+      "size": 42020,
+      "sha256": "29471c6b1c3cf5cb0bbd613dc9169d3b282602fe951f02eeaca3df13b75cacca"
+    },
+    {
+      "path": "BoCai/RomInstall/OtisTX.zip",
+      "size": 1501243967,
+      "sha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa"
+    },
+    {
+      "path": "BoCai/RomInstall/OtisTX.zip.sha256",
+      "size": 78,
+      "sha256": "5e59bfa1bf0515128639994314ac99850615a8eeda8b8418bfd9df70135cfa1a"
+    },
+    {
+      "path": "BoCai/adb/AdbWinApi.dll",
+      "size": 108136,
+      "sha256": "db92f418f6c384faeebccadbc592fb339af3d51ecfec3ec04bd3572080247bae"
+    },
+    {
+      "path": "BoCai/adb/AdbWinUsbApi.dll",
+      "size": 73320,
+      "sha256": "3ba13420d47c60d958e0d5b333440f9895704879bb7c983b55f195717f621a3e"
+    },
+    {
+      "path": "BoCai/adb/NOTICE.txt",
+      "size": 1089833,
+      "sha256": "51fad5f1496aad5b898f3e2526c433fd6a996d7a11e78a3b35879f4807e3ae00"
+    },
+    {
+      "path": "BoCai/adb/adb.exe",
+      "size": 5969000,
+      "sha256": "0e606318957baac81b997ccd8ee4bcdff79964a9921da07c716aea3e8d856af7"
+    },
+    {
+      "path": "BoCai/adb/source.properties",
+      "size": 38,
+      "sha256": "a2abc4b12c27a0661ff872eb090c23bdc8d3cace2809359d21f30ff247153dfa"
+    },
+    {
+      "path": "Branding/ASSET-PROMPTS.md",
+      "size": 2856,
+      "sha256": "d6a580e7f1c12d61bfae3b61f2ff12108be9efc889d4dd0e76e6da68a535c2d4"
+    },
+    {
+      "path": "Branding/OtisTX-boot-preview.png",
+      "size": 171155,
+      "sha256": "120d84b92fed00100ad0ad5969d1bbbb7267e7f39b4b4d40cf9d948040f9961c"
+    },
+    {
+      "path": "Branding/OtisTX-icon.png",
+      "size": 987668,
+      "sha256": "bd4d073908f407ca4db008a6723f92fe0c18934376db79ac2fbf0c84d9cb339c"
+    },
+    {
+      "path": "Branding/OtisTX-logo.png",
+      "size": 1101300,
+      "sha256": "538be3f50f122e2882c6dec21cd86040dc828ab5d48213e6293eac3e0e011d46"
+    },
+    {
+      "path": "Branding/OtisTX-logo.svg",
+      "size": 1468603,
+      "sha256": "5809796573c8d404b0aaf04adc67a90e436af7afe79575924581bdc48ea2f67b"
+    },
+    {
+      "path": "Branding/OtisTX-recovery-design-preview.png",
+      "size": 362164,
+      "sha256": "9d93bcf626510b13462c71f9312b2c86eb8f9d81c5ae924b2c6bf9ced4c5b800"
+    },
+    {
+      "path": "Branding/OtisTX-visual-preview.png",
+      "size": 545286,
+      "sha256": "3a16dff0c0906f95da59968fb58aa6fc36ab64785fe95acfc4d2222d83e01af2"
+    },
+    {
+      "path": "Branding/OtisTX-wallpaper.png",
+      "size": 5387243,
+      "sha256": "bf19a09a6a8ad232407c8d3291a2a9ffadd08270be2ee03e1007aa5092c11557"
+    },
+    {
+      "path": "CaiDatSach.bat",
+      "size": 674,
+      "sha256": "2f03b8284b31ab25456044d8e6c233e7a553cfa5d5b3853c2fcebd97de702cae"
+    },
+    {
+      "path": "README-CAI-DAT.md",
+      "size": 4898,
+      "sha256": "77fcc5c2503512e6b9ba0b19a4976a93fc20622bcca46c8d82cf3b42baf39d2d"
+    }
+  ],
+  "bundleType": "OtisTX-ROM",
+  "schemaVersion": 1
+}

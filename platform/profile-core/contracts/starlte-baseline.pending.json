@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "device": "starlte",
+  "rom_api": 32,
+  "verified_real_mode": false,
+  "templates": {},
+  "status": "PENDING_UNMODIFIED_DEVICE_MEASUREMENT",
+  "required_sources": [
+    "Build",
+    "CPU",
+    "ABI",
+    "GPU/OpenGL",
+    "GPU/Vulkan",
+    "RAM",
+    "display",
+    "kernel",
+    "/proc",
+    "/sys",
+    "network",
+    "telephony_capabilities",
+    "sensors"
+  ],
+  "required_provenance": [
+    "boot_id",
+    "rom_sha256",
+    "runtime_hashes",
+    "probe_sha256",
+    "captured_at",
+    "real_mode_verification",
+    "command_exit_status"
+  ],
+  "note": "No OEM values fabricated. Existing dumps under virtualized profiles are not promoted to real baseline."
+}

@@ -1,0 +1,42 @@
+{
+  "extendedFrameworkSha256": "df30e51c7d3142e20c60b024497401a58c928066adaebade3b2c0131b677a91e",
+  "androidApi": 32,
+  "device": "starlte",
+  "baseRom": "Elixir 2.0 / OtisTX changer EXP1",
+  "physicalDeviceValidated": false,
+  "schemaVersion": 2,
+  "kernelUidRecursionFixIncluded": true,
+  "memoryKernelFixIncluded": true,
+  "cpuJavaViewFixIncluded": true,
+  "cpuNativeViewChanged": false,
+  "components": [
+    {
+      "path": "/system/framework/framework.jar",
+      "sha256": "df30e51c7d3142e20c60b024497401a58c928066adaebade3b2c0131b677a91e"
+    },
+    {
+      "path": "/system/framework/services.jar",
+      "sha256": "50189effb34bdb24200b79e5782967c1b3e9b407c653fb53e66118ec59864328"
+    },
+    {
+      "path": "/apex/com.android.wifi/javalib/framework-wifi.jar",
+      "sha256": "f6e321e02a85d1d2729de4ab3691c5b1a1481656a7f3d59e97cafbd8772455a3"
+    },
+    {
+      "path": "/system/lib/libandroid_runtime.so",
+      "sha256": "da780ca2e88d302c06f03c596a00f4b336f328b20b463691759b270e0e11d503"
+    },
+    {
+      "path": "/system/lib64/libandroid_runtime.so",
+      "sha256": "15f71d704ed9dcb9b6f5644dacd1445613cabe3b4ca1d85efdd0d33206363ecb"
+    },
+    {
+      "path": "/system/lib/libpchanger_rt.so",
+      "sha256": "c2cbffbde45e2db6368e65ee42e3ca0be49447d2280602a2ae543eb2835ee157"
+    },
+    {
+      "path": "/system/lib64/libpchanger_rt.so",
+      "sha256": "5dee4f01c3810a8279a59cf84d717cc77bb03908fc0a74fd6263253c977b8e1d"
+    }
+  ]
+}

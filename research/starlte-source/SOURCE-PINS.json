@@ -1,0 +1,362 @@
+{
+  "capturedUtc": "2026-10-25T11:28:01.771377+00:00",
+  "repositories": {
+    "manifest": {
+      "repository": "Project-Elixir/manifest",
+      "requested_branch": "snow",
+      "refs": {
+        "Tiramisu": "8b13c5a5a72a81040131d2611ce8d81b23613a68",
+        "UNO": "947b31cdb811c4835e00232fe53c8b48b70cabde",
+        "snow": "d6013c38919857b88e5a72001a4ca98adeffbba1",
+        "vany": "0f178dc830d78d4c88b355762aeeb62978a441b3"
+      },
+      "commit": "d6013c38919857b88e5a72001a4ca98adeffbba1",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/manifest/d6013c38919857b88e5a72001a4ca98adeffbba1/README.md",
+          "status": 200,
+          "sha256": "52eac9c1b9848c4b45c44ce86f98e34de2e19b7370f58922dd58cac7cf6337ee",
+          "bytes": 3428
+        },
+        {
+          "path": "Readme.md",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/manifest/d6013c38919857b88e5a72001a4ca98adeffbba1/Readme.md",
+          "status": 404
+        },
+        {
+          "path": "default.xml",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/manifest/d6013c38919857b88e5a72001a4ca98adeffbba1/default.xml",
+          "status": 200,
+          "sha256": "096c4a272bdb577193815ad8a73250c837477dd3517a7fbeb4ac23cfcd3b9de8",
+          "bytes": 111180
+        }
+      ]
+    },
+    "framework": {
+      "repository": "Project-Elixir/frameworks_base",
+      "requested_branch": "snow",
+      "refs": {
+        "Tiramisu": "aabafbcf0e5f3ff9b6d7701581eb56306569b2a4",
+        "UNO": "8d7c55525cd86414754ef7c7589c29e394683583",
+        "UNO-qprbak": "7f63b2f9b087e4d4e6946eaa54d85c549ce9a76f",
+        "qpr-3": "a26e4d060ab749e4bdc6c981037c4453fa090ae5",
+        "snow": "2c6796a9d3a9f5ba2be00e7cac42836c30483cc5",
+        "snow-b": "2c033a56299e443785735c19bd22227d53ba0fdc",
+        "snow-backup": "b22940e0f06e13e7a7dc141207d7ed43ac31b5f9",
+        "tiramisu-qpr": "67c76722b74d5e5dbdc5fc8975a12524c322cded"
+      },
+      "commit": "2c6796a9d3a9f5ba2be00e7cac42836c30483cc5",
+      "files": [
+        {
+          "path": "core/java/android/os/Build.java",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/frameworks_base/2c6796a9d3a9f5ba2be00e7cac42836c30483cc5/core/java/android/os/Build.java",
+          "status": 200,
+          "sha256": "a95d50d720dc05c763118eb518166bf4090c08b7490c50142ca02ba8f2547692",
+          "bytes": 68147
+        },
+        {
+          "path": "core/java/android/util/AtomicFile.java",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/frameworks_base/2c6796a9d3a9f5ba2be00e7cac42836c30483cc5/core/java/android/util/AtomicFile.java",
+          "status": 200,
+          "sha256": "3bf0d8914454f4e114606f0e69d12bcd9b01bc67a2a3c0fcca9928751e7b0180",
+          "bytes": 13098
+        },
+        {
+          "path": "services/Android.bp",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/frameworks_base/2c6796a9d3a9f5ba2be00e7cac42836c30483cc5/services/Android.bp",
+          "status": 200,
+          "sha256": "854c74e8605d79600ca9dc3cfa0475e4ea6f1a2ba1390f1a1d5690a49aabedee",
+          "bytes": 6313
+        },
+        {
+          "path": "services/core/Android.bp",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/frameworks_base/2c6796a9d3a9f5ba2be00e7cac42836c30483cc5/services/core/Android.bp",
+          "status": 200,
+          "sha256": "f85deb00fecc857bb5b25e0642ae220395db5e93c75ea8abd55e0ea0e6ca43f5",
+          "bytes": 7750
+        },
+        {
+          "path": "services/core/java/com/android/server/SystemService.java",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/frameworks_base/2c6796a9d3a9f5ba2be00e7cac42836c30483cc5/services/core/java/com/android/server/SystemService.java",
+          "status": 200,
+          "sha256": "89b85cf79285c8ca4cf819b1a845b88e7ebc5ee1640b64c0441ee9fb93f2432a",
+          "bytes": 15910
+        },
+        {
+          "path": "services/java/com/android/server/SystemServer.java",
+          "url": "https://raw.githubusercontent.com/Project-Elixir/frameworks_base/2c6796a9d3a9f5ba2be00e7cac42836c30483cc5/services/java/com/android/server/SystemServer.java",
+          "status": 200,
+          "sha256": "0392a6560faeb522796abbb88bc9e41e36561ab8afbcf48944debd54c0e25bd9",
+          "bytes": 136265
+        }
+      ]
+    },
+    "vendor-common": {
+      "repository": "ProjectElixir-Devices/vendor_samsung_exynos9810-common",
+      "requested_branch": "twelve",
+      "refs": {
+        "UNO": "f5a8e8031379f1e4f36e3a42ba609ff735b61ba2",
+        "cyberxxv": "fd2f99356bf82a95d71c5ef17338315ca5775e31",
+        "twelve": "3648f8e07dd8033dace1855177806bebbe0ee0fb"
+      },
+      "commit": "3648f8e07dd8033dace1855177806bebbe0ee0fb",
+      "files": [
+        {
+          "path": "Android.bp",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/vendor_samsung_exynos9810-common/3648f8e07dd8033dace1855177806bebbe0ee0fb/Android.bp",
+          "status": 200,
+          "sha256": "a45bf5d0827289d3b7a24db9e3a0cfeff89ca68fd49fa3e4045669752076cfae",
+          "bytes": 43071
+        },
+        {
+          "path": "BoardConfigVendor.mk",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/vendor_samsung_exynos9810-common/3648f8e07dd8033dace1855177806bebbe0ee0fb/BoardConfigVendor.mk",
+          "status": 200,
+          "sha256": "db743d814883330fbdc24a3e5e12a32c5e766a2e1280be6affde44bf84ca073d",
+          "bytes": 129
+        },
+        {
+          "path": "exynos9810-common-vendor.mk",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/vendor_samsung_exynos9810-common/3648f8e07dd8033dace1855177806bebbe0ee0fb/exynos9810-common-vendor.mk",
+          "status": 200,
+          "sha256": "8b8ce1d30adf618ce00b22884c1d7d6d4f18c918083ca410a534501e8b86eaec",
+          "bytes": 17888
+        }
+      ]
+    },
+    "kernel": {
+      "repository": "ProjectElixir-Devices/kernel_samsung_exynos9810",
+      "requested_branch": "twelve",
+      "refs": {
+        "UNO": "0d2b6759a2a43249fe45425dabe02e372a90bb1d",
+        "thirteen": "92541ec0340eaaed3e3122ae0127f66554c4772d",
+        "twelve": "0e22ab08759eead7a9c245c832edd92d125d9f7d"
+      },
+      "commit": "0e22ab08759eead7a9c245c832edd92d125d9f7d",
+      "files": [
+        {
+          "path": "Makefile",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/kernel_samsung_exynos9810/0e22ab08759eead7a9c245c832edd92d125d9f7d/Makefile",
+          "status": 200,
+          "sha256": "72e587fc2399fcf3780ee0d568d03e29c95e7eb592b0c4bc14908d1bcefc886e",
+          "bytes": 65479
+        },
+        {
+          "path": "arch/arm64/configs/exynos9810-starlte_defconfig",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/kernel_samsung_exynos9810/0e22ab08759eead7a9c245c832edd92d125d9f7d/arch/arm64/configs/exynos9810-starlte_defconfig",
+          "status": 200,
+          "sha256": "776e70f1e4496da204ecf974e6dc81573e498dbfa1386bd6c48a622ea77d05ce",
+          "bytes": 154543
+        },
+        {
+          "path": "arch/arm64/configs/exynos9810_defconfig",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/kernel_samsung_exynos9810/0e22ab08759eead7a9c245c832edd92d125d9f7d/arch/arm64/configs/exynos9810_defconfig",
+          "status": 200,
+          "sha256": "6bd3c5d86da678d84f6dd4abe8641648a7b7b4ec58e9cb7d3bcb8e2c74f20a91",
+          "bytes": 158762
+        },
+        {
+          "path": "build.sh",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/kernel_samsung_exynos9810/0e22ab08759eead7a9c245c832edd92d125d9f7d/build.sh",
+          "status": 404
+        }
+      ]
+    },
+    "device": {
+      "repository": "Sexynos/android_device_samsung_starlte",
+      "requested_branch": "elixir",
+      "refs": {
+        "elixir": "4140d46c4f2ac07cdb9489d2a6551637e0b3af40",
+        "twelve": "5d62b34044ec207627c5be3a4f64db1fe4bcdeae",
+        "twelve-dot": "196e90d9b8b0f02df997d04afa8c41a0e0d4512b",
+        "twelve-plus": "2568e9817ff258e3cea88df60e3a736842610def"
+      },
+      "commit": "4140d46c4f2ac07cdb9489d2a6551637e0b3af40",
+      "files": [
+        {
+          "path": "AndroidProducts.mk",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/AndroidProducts.mk",
+          "status": 200,
+          "sha256": "ed95ad6fe8a30d8ec14937794429d3f57cda7c4d75e6f82047a58ce4ae7b666f",
+          "bytes": 752
+        },
+        {
+          "path": "BoardConfig.mk",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/BoardConfig.mk",
+          "status": 200,
+          "sha256": "3638c9d18d5d5b602816c863e8a2ec564b441d92bbe32b028dd08bede2965e39",
+          "bytes": 1150
+        },
+        {
+          "path": "aosp_starlte.mk",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/aosp_starlte.mk",
+          "status": 200,
+          "sha256": "06c24378f5f04647012f50f47e6b5520321c7d5abb52a70e5cc499e6b638c7f8",
+          "bytes": 1375
+        },
+        {
+          "path": "device.mk",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/device.mk",
+          "status": 200,
+          "sha256": "bd7b7ff5039a9ee330159a6da16e98fadf0cf804191c196389e2bf315221352d",
+          "bytes": 1183
+        },
+        {
+          "path": "elixir.dependencies",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/elixir.dependencies",
+          "status": 404
+        },
+        {
+          "path": "extract-files.sh",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/extract-files.sh",
+          "status": 200,
+          "sha256": "63a7307017889a2697098e22029366713ec4fef66dbefcb5f49228e90c412dcd",
+          "bytes": 801
+        },
+        {
+          "path": "lineage.dependencies",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/lineage.dependencies",
+          "status": 404
+        },
+        {
+          "path": "proprietary-files.txt",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/proprietary-files.txt",
+          "status": 200,
+          "sha256": "ee14d9968780bdc7c69527c6b8db0c415a4beb514ceb02ddd7f1cb4ab7f4d51e",
+          "bytes": 2885
+        },
+        {
+          "path": "setup-makefiles.sh",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_device_samsung_starlte/4140d46c4f2ac07cdb9489d2a6551637e0b3af40/setup-makefiles.sh",
+          "status": 200,
+          "sha256": "d118658362e72b3b5f5423ebb6e2004ca20680cd22c59964457d42aba1fec216",
+          "bytes": 303
+        }
+      ]
+    },
+    "local-manifest": {
+      "repository": "Sexynos/local_manifests",
+      "requested_branch": "elixir",
+      "refs": {
+        "dot": "d4c7e7d290e72cb692c7df653f849f0d9ef8d7c6",
+        "elixir": "125d5ed439b7189de33c0559e4745ace51f1d8f9",
+        "official": "bad678f0dc9f30a9be34efb38628969a0011edf8",
+        "official-nolivedisplay": "0d983793a50ed6ea68e1453fc21f47d638a04f53",
+        "official-wip": "afbfcb4384692a4fbf3784a513ee4f51ee33b766",
+        "official-wip-plus": "5f3c5146554fae92286c6c478846288372cf3bf0",
+        "twelve": "f118a75fa17cbc5467794e18c81cb15ef681c851",
+        "twelve-noencrypt": "dca3f3579ba202c60e32e9d888be56cf2f2a7d93",
+        "twelve-proprietary": "445233ddfbcaf8823ac16411326f65900cb325b3"
+      },
+      "commit": "125d5ed439b7189de33c0559e4745ace51f1d8f9",
+      "files": [
+        {
+          "path": "README.md",
+          "url": "https://raw.githubusercontent.com/Sexynos/local_manifests/125d5ed439b7189de33c0559e4745ace51f1d8f9/README.md",
+          "status": 404
+        },
+        {
+          "path": "default.xml",
+          "url": "https://raw.githubusercontent.com/Sexynos/local_manifests/125d5ed439b7189de33c0559e4745ace51f1d8f9/default.xml",
+          "status": 404
+        },
+        {
+          "path": "exynos9810.xml",
+          "url": "https://raw.githubusercontent.com/Sexynos/local_manifests/125d5ed439b7189de33c0559e4745ace51f1d8f9/exynos9810.xml",
+          "status": 200,
+          "sha256": "abd640b720989b21c516340acefe42bd5e740e2df5d105d5377743550e9f4dc5",
+          "bytes": 1392
+        },
+        {
+          "path": "roomservice.xml",
+          "url": "https://raw.githubusercontent.com/Sexynos/local_manifests/125d5ed439b7189de33c0559e4745ace51f1d8f9/roomservice.xml",
+          "status": 404
+        },
+        {
+          "path": "starlte.xml",
+          "url": "https://raw.githubusercontent.com/Sexynos/local_manifests/125d5ed439b7189de33c0559e4745ace51f1d8f9/starlte.xml",
+          "status": 404
+        }
+      ]
+    },
+    "device-common": {
+      "repository": "Sexynos/android_device_samsung_exynos9810-common",
+      "requested_branch": "elixir",
+      "refs": {
+        "twelve": "5cf6347192e408ca0bf4bf96acf26940c5d1b9b0",
+        "twelve-noencrypt": "28b60979bbf201d75b70916e32ce957675a1af3d",
+        "twelve-plus": "a60aacebd6e481961c8edccb81c705822dc91fae",
+        "twelve-staging": "c0c846aaddb3979cf4abdad5385f84de622212ce"
+      },
+      "commit": null,
+      "files": []
+    },
+    "vendor-device": {
+      "repository": "Sexynos/android_vendor_samsung_starlte",
+      "requested_branch": "twelve",
+      "refs": {
+        "twelve": "19f038b4529ae2440400e7bfd228f8aa10e92bc4"
+      },
+      "commit": "19f038b4529ae2440400e7bfd228f8aa10e92bc4",
+      "files": [
+        {
+          "path": "Android.bp",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_vendor_samsung_starlte/19f038b4529ae2440400e7bfd228f8aa10e92bc4/Android.bp",
+          "status": 200,
+          "sha256": "6c7e328ee6962b590d85fad323865368ea4987293276eb1d919aa5db4f0fdae1",
+          "bytes": 5022
+        },
+        {
+          "path": "BoardConfigVendor.mk",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_vendor_samsung_starlte/19f038b4529ae2440400e7bfd228f8aa10e92bc4/BoardConfigVendor.mk",
+          "status": 200,
+          "sha256": "90cdf811771cf09f069515ab5a51042fc2db3d1e6bf7aac668df0faa0df5f0db",
+          "bytes": 119
+        },
+        {
+          "path": "starlte-vendor.mk",
+          "url": "https://raw.githubusercontent.com/Sexynos/android_vendor_samsung_starlte/19f038b4529ae2440400e7bfd228f8aa10e92bc4/starlte-vendor.mk",
+          "status": 200,
+          "sha256": "92480fd6c287f10a34d68979400d52a43a72c9df64011312e28033797c97c1db",
+          "bytes": 6156
+        }
+      ]
+    },
+    "sepolicy": {
+      "repository": "Sexynos/android_device_samsung_slsi_sepolicy",
+      "requested_branch": "elixir",
+      "refs": {
+        "twelve": "4657aeab4df098c26939034666183be216ddfdc0"
+      },
+      "commit": null,
+      "files": []
+    },
+    "hardware-samsung": {
+      "repository": "ProjectElixir-Devices/hardware_samsung",
+      "requested_branch": "twelve",
+      "refs": {
+        "UNO": "149a8bbec1fdcc2ae98bb88a194482d47760bc76",
+        "evo": "407761397c57f691fb307881d826537e72469d70",
+        "leaf-2.0": "265346b0f5a0df04c01058e2c2280b2eb0dde7e9",
+        "thirteen": "eb62534cddc1df3f9d9283f23e375993bb07b07e",
+        "twelve": "7386af32683d94c6885c22292287ce1e79062395"
+      },
+      "commit": "7386af32683d94c6885c22292287ce1e79062395",
+      "files": [
+        {
+          "path": "Android.bp",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/hardware_samsung/7386af32683d94c6885c22292287ce1e79062395/Android.bp",
+          "status": 404
+        },
+        {
+          "path": "Android.mk",
+          "url": "https://raw.githubusercontent.com/ProjectElixir-Devices/hardware_samsung/7386af32683d94c6885c22292287ce1e79062395/Android.mk",
+          "status": 200,
+          "sha256": "8995d87748bfdea69a591e1595644bb8cac9ac0004e2850af4633e1ee4d3f5c8",
+          "bytes": 1280
+        }
+      ]
+    }
+  }
+}

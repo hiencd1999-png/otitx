@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:otistx:starlte:device-profile:1",
+  "title": "OtisTX starlte API32 Device Profile V1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "profile_name",
+    "profile_version",
+    "created_at",
+    "updated_at",
+    "device_template",
+    "validation_status",
+    "target",
+    "data"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+    },
+    "profile_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "\\S"
+    },
+    "profile_version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "device_template": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,95}$"
+    },
+    "validation_status": {
+      "enum": [
+        "UNVALIDATED",
+        "VALID",
+        "INVALID"
+      ],
+      "description": "Informational on import; runtime always validates against ROM-owned policy."
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device",
+        "soc",
+        "architecture",
+        "rom_api"
+      ],
+      "properties": {
+        "device": {
+          "const": "starlte"
+        },
+        "soc": {
+          "const": "exynos9810"
+        },
+        "architecture": {
+          "const": "arm64"
+        },
+        "rom_api": {
+          "const": 32
+        }
+      }
+    },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "identity",
+        "build",
+        "os",
+        "hardware",
+        "cpu",
+        "gpu",
+        "memory",
+        "storage",
+        "display",
+        "identifiers",
+        "telephony",
+        "wifi",
+        "bluetooth",
+        "network",
+        "locale",
+        "timezone",
+        "system_metadata"
+      ],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "build": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint.",
+          "required": [
+            "brand",
+            "manufacturer",
+            "model",
+            "device",
+            "product",
+            "fingerprint"
+          ],
+          "properties": {
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "manufacturer": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "device": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "product": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "fingerprint": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "os": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint.",
+          "required": [
+            "sdk",
+            "release"
+          ],
+          "properties": {
+            "sdk": {
+              "const": 32
+            },
+            "release": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "hardware": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "cpu": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "gpu": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "memory": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "storage": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "display": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "identifiers": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "telephony": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "wifi": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "bluetooth": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "network": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "locale": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "timezone": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        },
+        "system_metadata": {
+          "type": "object",
+          "description": "Empty means no requested override. Every populated override requires a matching trusted template constraint."
+        }
+      }
+    }
+  },
+  "$comment": "Runtime also rejects duplicate keys, depth >24, >256KiB UTF-8, invalid timestamp order, unsupported SDK and untrusted/unconstrained overrides. This schema describes the initial API32 product, not every future OtisTX release."
+}

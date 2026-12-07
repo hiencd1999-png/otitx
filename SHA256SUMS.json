@@ -1,0 +1,640 @@
+{
+  "created": "2026-10-13T12:53:44+07:00",
+  "distribution": "OtisTX-changer",
+  "pcJarSha256": "7096eaef9ee367568e49c7274113249a4b7aba042023d408be1ff6134cf584c9",
+  "integratedRomSha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa",
+  "addonRequired": false,
+  "applicationApksBundled": true,
+  "files": [
+    {
+      "path": "Mo-OtisTX-changer.cmd",
+      "bytes": 177,
+      "sha256": "c4c418dc1e5557ea6561c0fbf2cbae509e4b17638522a951cd32f7ca22aa0ac6"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BUILD-REPORT.json",
+      "bytes": 9934,
+      "sha256": "3bec185936feda362d0b3f4898eef336b1d53fef461881f504af8a08b81ec843"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/Install-OtisTX.ps1",
+      "bytes": 42020,
+      "sha256": "29471c6b1c3cf5cb0bbd613dc9169d3b282602fe951f02eeaca3df13b75cacca"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/RomInstall/OtisTX.zip",
+      "bytes": 1501243967,
+      "sha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/RomInstall/OtisTX.zip.sha256",
+      "bytes": 78,
+      "sha256": "5e59bfa1bf0515128639994314ac99850615a8eeda8b8418bfd9df70135cfa1a"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/adb/AdbWinApi.dll",
+      "bytes": 108136,
+      "sha256": "db92f418f6c384faeebccadbc592fb339af3d51ecfec3ec04bd3572080247bae"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/adb/AdbWinUsbApi.dll",
+      "bytes": 73320,
+      "sha256": "3ba13420d47c60d958e0d5b333440f9895704879bb7c983b55f195717f621a3e"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/adb/NOTICE.txt",
+      "bytes": 1089833,
+      "sha256": "51fad5f1496aad5b898f3e2526c433fd6a996d7a11e78a3b35879f4807e3ae00"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/adb/adb.exe",
+      "bytes": 5969000,
+      "sha256": "0e606318957baac81b997ccd8ee4bcdff79964a9921da07c716aea3e8d856af7"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/BoCai/adb/source.properties",
+      "bytes": 38,
+      "sha256": "a2abc4b12c27a0661ff872eb090c23bdc8d3cace2809359d21f30ff247153dfa"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/ASSET-PROMPTS.md",
+      "bytes": 2856,
+      "sha256": "d6a580e7f1c12d61bfae3b61f2ff12108be9efc889d4dd0e76e6da68a535c2d4"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-boot-preview.png",
+      "bytes": 171155,
+      "sha256": "120d84b92fed00100ad0ad5969d1bbbb7267e7f39b4b4d40cf9d948040f9961c"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-icon.png",
+      "bytes": 987668,
+      "sha256": "bd4d073908f407ca4db008a6723f92fe0c18934376db79ac2fbf0c84d9cb339c"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-logo.png",
+      "bytes": 1101300,
+      "sha256": "538be3f50f122e2882c6dec21cd86040dc828ab5d48213e6293eac3e0e011d46"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-logo.svg",
+      "bytes": 1468603,
+      "sha256": "5809796573c8d404b0aaf04adc67a90e436af7afe79575924581bdc48ea2f67b"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-recovery-design-preview.png",
+      "bytes": 362164,
+      "sha256": "9d93bcf626510b13462c71f9312b2c86eb8f9d81c5ae924b2c6bf9ced4c5b800"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-visual-preview.png",
+      "bytes": 545286,
+      "sha256": "3a16dff0c0906f95da59968fb58aa6fc36ab64785fe95acfc4d2222d83e01af2"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/Branding/OtisTX-wallpaper.png",
+      "bytes": 5387243,
+      "sha256": "bf19a09a6a8ad232407c8d3291a2a9ffadd08270be2ee03e1007aa5092c11557"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/CaiDatSach.bat",
+      "bytes": 674,
+      "sha256": "2f03b8284b31ab25456044d8e6c233e7a553cfa5d5b3853c2fcebd97de702cae"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/README-CAI-DAT.md",
+      "bytes": 4898,
+      "sha256": "77fcc5c2503512e6b9ba0b19a4976a93fc20622bcca46c8d82cf3b42baf39d2d"
+    },
+    {
+      "path": "OtisTX-S9-EXP1/ROM-SHA256SUMS.json",
+      "bytes": 3354,
+      "sha256": "f63afcbc648e5a2f8d559a532b7a69e61e5d7cfa7b30d83980b2b2882ca26f5e"
+    },
+    {
+      "path": "README-OtisTX-changer.md",
+      "bytes": 7783,
+      "sha256": "7b8f2c18c12a7f5ee882fe5bcd92dc2442492bef4b4b0d6c0ae061f2f5f3a65e"
+    },
+    {
+      "path": "Thu-Thap-Thong-Tin-May.bat",
+      "bytes": 425,
+      "sha256": "adb062a0f985b9bbe969d6ad4ade65c0b4109436ef12255a6861cbd48c70d4a1"
+    },
+    {
+      "path": "apk/socksdroid.apk",
+      "bytes": 789476,
+      "sha256": "2ab8296bb73bb695e49b3c8bbe206e689f6a28dae7c71f9c3e8e841419c5c8dd"
+    },
+    {
+      "path": "data/adb/AdbWinApi.dll",
+      "bytes": 108136,
+      "sha256": "db92f418f6c384faeebccadbc592fb339af3d51ecfec3ec04bd3572080247bae"
+    },
+    {
+      "path": "data/adb/AdbWinUsbApi.dll",
+      "bytes": 73320,
+      "sha256": "3ba13420d47c60d958e0d5b333440f9895704879bb7c983b55f195717f621a3e"
+    },
+    {
+      "path": "data/adb/NOTICE.txt",
+      "bytes": 1089833,
+      "sha256": "51fad5f1496aad5b898f3e2526c433fd6a996d7a11e78a3b35879f4807e3ae00"
+    },
+    {
+      "path": "data/adb/adb.exe",
+      "bytes": 5969000,
+      "sha256": "0e606318957baac81b997ccd8ee4bcdff79964a9921da07c716aea3e8d856af7"
+    },
+    {
+      "path": "data/app/OtisTX-changer.jar",
+      "bytes": 2439168,
+      "sha256": "7096eaef9ee367568e49c7274113249a4b7aba042023d408be1ff6134cf584c9"
+    },
+    {
+      "path": "data/info/config.txt",
+      "bytes": 15,
+      "sha256": "68f93c758b1526e2da428850f7a7053663c011b64bf816ad7d8efe22827b885f"
+    },
+    {
+      "path": "data/info/locationCountry.json",
+      "bytes": 68141,
+      "sha256": "4ef281016b4452f6f22e6e89a6189b796813c0c3297530fa631cdbd665b89919"
+    },
+    {
+      "path": "data/info/packageAppBackup",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/info/packageUninstall",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/info/packageWipe",
+      "bytes": 15,
+      "sha256": "38639fae5cfcd569ce66d91eac5578e780ba38c53d88a3568a8bcd846ae939fc"
+    },
+    {
+      "path": "data/info/update",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/info/version",
+      "bytes": 5,
+      "sha256": "74b860b3270666137a4d543c3e3d1e4e473d54636f7593d1c17bf693e6540bbe"
+    },
+    {
+      "path": "data/lib/annotations-24.0.1.jar",
+      "bytes": 30651,
+      "sha256": "61666dbce7e42e6c85b43c04fcfb8293a21dcb55b3c80e869270ce42c01a6b35"
+    },
+    {
+      "path": "data/lib/annotations-31.5.1.jar",
+      "bytes": 11068,
+      "sha256": "b25995fa7b220d35fbb8e325df071f8291691bfbaff9734c98e38f45ec2a73ee"
+    },
+    {
+      "path": "data/lib/bcpkix-jdk18on-1.78.1.jar",
+      "bytes": 1125173,
+      "sha256": "4b48ea084e5232b9d79ebca1887b9de037b124931807cd60710748c2aee08cc9"
+    },
+    {
+      "path": "data/lib/bcprov-jdk18on-1.78.1.jar",
+      "bytes": 8324412,
+      "sha256": "add5915e6acfc6ab5836e1fd8a5e21c6488536a8c1f21f386eeb3bf280b702d7"
+    },
+    {
+      "path": "data/lib/bcutil-jdk18on-1.78.1.jar",
+      "bytes": 705135,
+      "sha256": "d9fa56f97b0f761ce3bc8d9d74c5d7137a987bf5bd3abfe1003f9bafa45a1d2f"
+    },
+    {
+      "path": "data/lib/checker-qual-3.33.0.jar",
+      "bytes": 223979,
+      "sha256": "e316255bbfcd9fe50d165314b85abb2b33cb2a66a93c491db648e498a82c2de1"
+    },
+    {
+      "path": "data/lib/common-31.5.1.jar",
+      "bytes": 578131,
+      "sha256": "064cb2b0ee064d7144d3279a8a38b2b47fa834e1a9fb08aad2b1d215779880b9"
+    },
+    {
+      "path": "data/lib/commons-codec-1.15.jar",
+      "bytes": 353793,
+      "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63"
+    },
+    {
+      "path": "data/lib/commons-compress-1.26.2.jar",
+      "bytes": 1083634,
+      "sha256": "9168a03141d8fc7eda21a2360d83cc0412bcbb1d6204d992bd48c2573cb3c6b8"
+    },
+    {
+      "path": "data/lib/commons-io-2.16.1.jar",
+      "bytes": 508826,
+      "sha256": "f41f7baacd716896447ace9758621f62c1c6b0a91d89acee488da26fc477c84f"
+    },
+    {
+      "path": "data/lib/commons-lang3-3.14.0.jar",
+      "bytes": 657952,
+      "sha256": "7b96bf3ee68949abb5bc465559ac270e0551596fa34523fddf890ec418dde13c"
+    },
+    {
+      "path": "data/lib/controlsfx-11.1.2.jar",
+      "bytes": 1378379,
+      "sha256": "779cb5e37cc12273f2992d97d4a63408bed600259a325fe39941e78bbff00f59"
+    },
+    {
+      "path": "data/lib/ddmlib-31.5.1.jar",
+      "bytes": 671651,
+      "sha256": "c571c0224fe3e7e6607196d95cc3142fdc19f013e8f1510f68c7b4a686c53809"
+    },
+    {
+      "path": "data/lib/error_prone_annotations-2.18.0.jar",
+      "bytes": 16017,
+      "sha256": "9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae"
+    },
+    {
+      "path": "data/lib/failureaccess-1.0.1.jar",
+      "bytes": 4617,
+      "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
+    },
+    {
+      "path": "data/lib/gson-2.10.1.jar",
+      "bytes": 283367,
+      "sha256": "4241c14a7727c34feea6507ec801318a3d4a90f070e4525681079fb94ee4c593"
+    },
+    {
+      "path": "data/lib/guava-32.0.1-jre.jar",
+      "bytes": 3037368,
+      "sha256": "bd7fa227591fb8509677d0d1122cf95158f3b8a9f45653f58281d879f6dc48c5"
+    },
+    {
+      "path": "data/lib/http-20070405.jar",
+      "bytes": 81798,
+      "sha256": "e37f1e91203e4f56d265e66e9eb42f6802e6258bf2860bf48c603175abfdbade"
+    },
+    {
+      "path": "data/lib/j2objc-annotations-2.8.jar",
+      "bytes": 9301,
+      "sha256": "f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed"
+    },
+    {
+      "path": "data/lib/javafx-base-11.0.2-win.jar",
+      "bytes": 750047,
+      "sha256": "612f5f2e4a683848654f39ab90664770a8d49b3d3ab9c231d47bbcab6a2cce63"
+    },
+    {
+      "path": "data/lib/javafx-base-11.0.2.jar",
+      "bytes": 302,
+      "sha256": "1f2f88898f54f1a29e2b58caaeb0a11050598a07524f296cd9aef6c00bb93d0f"
+    },
+    {
+      "path": "data/lib/javafx-controls-11.0.2-win.jar",
+      "bytes": 2511137,
+      "sha256": "2abbc62d9b2830d46997531ec404bb2fae1176604ff2b19eb716a3b33eadc527"
+    },
+    {
+      "path": "data/lib/javafx-controls-11.0.2.jar",
+      "bytes": 306,
+      "sha256": "60106c2cf52a7f31eca1b8d08a952cf4b93b5b1d85492a755e97a0808a69ff9a"
+    },
+    {
+      "path": "data/lib/javafx-fxml-11.0.2-win.jar",
+      "bytes": 127395,
+      "sha256": "f46dffcf9ffc477a98cb64954fd906852df2faf3d3b428c06d1396d5c8949707"
+    },
+    {
+      "path": "data/lib/javafx-fxml-11.0.2.jar",
+      "bytes": 302,
+      "sha256": "ca22d230125e44bbcf98c0c159bd2c6668b1ea4195f233f52621d30013eb2432"
+    },
+    {
+      "path": "data/lib/javafx-graphics-11.0.2-win.jar",
+      "bytes": 6024207,
+      "sha256": "853109f747709bc31e9298baf531c84dbda1764fe24533390635aa4049cfb29b"
+    },
+    {
+      "path": "data/lib/javafx-graphics-11.0.2.jar",
+      "bytes": 306,
+      "sha256": "dee900a186a70bae8266845c56b03ad9a24e697cb52ba3da421c6049089b3638"
+    },
+    {
+      "path": "data/lib/javafx-media-11.0.2-win.jar",
+      "bytes": 1084037,
+      "sha256": "894ed28a5e741c0b452f5994cada93ebead2dc0a66102d02216dc8f7674df211"
+    },
+    {
+      "path": "data/lib/javafx-media-11.0.2.jar",
+      "bytes": 303,
+      "sha256": "6ee2e8b3c931dbb98d98bb95aa82033fdb6f43cdfd569e60613db5834629d025"
+    },
+    {
+      "path": "data/lib/javafx-web-11.0.2-win.jar",
+      "bytes": 25451932,
+      "sha256": "19ff409c8ba90c3541e561c8c18257c22df655dab4822083c203a127b4582196"
+    },
+    {
+      "path": "data/lib/javafx-web-11.0.2.jar",
+      "bytes": 301,
+      "sha256": "0439b4bd6c5e7e1363d08bac447c634e474022b36d24787d53e4ced3023833b9"
+    },
+    {
+      "path": "data/lib/javax.annotation-api-1.2.jar",
+      "bytes": 26366,
+      "sha256": "5909b396ca3a2be10d0eea32c74ef78d816e1b4ead21de1d78de1f890d033e04"
+    },
+    {
+      "path": "data/lib/jna-5.14.0.jar",
+      "bytes": 1878533,
+      "sha256": "34ed1e1f27fa896bca50dbc4e99cf3732967cec387a7a0d5e3486c09673fe8c6"
+    },
+    {
+      "path": "data/lib/jna-platform-5.14.0.jar",
+      "bytes": 1369287,
+      "sha256": "ae4caceb3840730c2537f9b7fb55a01baba580286b4122951488bcee558c2449"
+    },
+    {
+      "path": "data/lib/json-20230227.jar",
+      "bytes": 72591,
+      "sha256": "9ed26791dc2d8629fdf8a207f1aebadcb50d641be637664310ef51c0f73e269b"
+    },
+    {
+      "path": "data/lib/jsr305-3.0.2.jar",
+      "bytes": 19936,
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    {
+      "path": "data/lib/kotlin-stdlib-1.9.20.jar",
+      "bytes": 1718949,
+      "sha256": "28a35bcdff46d864f80f346a617e486284b208d17378c41900dfb1de95a90e6c"
+    },
+    {
+      "path": "data/lib/kotlin-stdlib-jdk7-1.9.20.jar",
+      "bytes": 966,
+      "sha256": "c5451d67a27f33afd09913c67e1ceba3897ae70884b24ef0ff71157e55b60865"
+    },
+    {
+      "path": "data/lib/kotlin-stdlib-jdk8-1.9.20.jar",
+      "bytes": 972,
+      "sha256": "f833fcc94f0bb1c31b9e78bd4bda7ea23f579ff3408ae1a94e2eb5747086a2ab"
+    },
+    {
+      "path": "data/lib/kxml2-2.3.0.jar",
+      "bytes": 43858,
+      "sha256": "f264dd9f79a1fde10ce5ecc53221eff24be4c9331c830b7d52f2f08a7b633de2"
+    },
+    {
+      "path": "data/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+      "bytes": 2199,
+      "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+    },
+    {
+      "path": "data/lib/maven-artifact-3.9.0.jar",
+      "bytes": 58505,
+      "sha256": "6b9ccefae6a2c56bc296ab22adde7f67c6ad84d664cd8dcd6ecb8d615111c5cc"
+    },
+    {
+      "path": "data/lib/maven-model-3.9.0.jar",
+      "bytes": 217438,
+      "sha256": "8dd41e5f0a5c97194594d589a0005ae1c6cd827163da396c9fcd1cdcf189c6b1"
+    },
+    {
+      "path": "data/lib/maven-plugin-annotations-3.8.1.jar",
+      "bytes": 13868,
+      "sha256": "cf8503731d07ce6eeab979441068497b2f8b0d895b38619b4e4c27bfb90ab3c6"
+    },
+    {
+      "path": "data/lib/maven-plugin-api-3.9.0.jar",
+      "bytes": 47267,
+      "sha256": "9a67d314d17cb9b94e951f6a3514f21b4aa77f614f719fa8a7bd2708c079ba79"
+    },
+    {
+      "path": "data/lib/org.eclipse.sisu.inject-0.3.5.jar",
+      "bytes": 379348,
+      "sha256": "c5994010bcdce1d2bd603a4d50c47191ddbd7875d1157b23aaa26d33c82fda13"
+    },
+    {
+      "path": "data/lib/org.eclipse.sisu.plexus-0.3.5.jar",
+      "bytes": 205307,
+      "sha256": "7e4c61096d70826f20f7a7d55c59a5528e7aa5ad247ee2dfe544e4dd25f6a784"
+    },
+    {
+      "path": "data/lib/plexus-classworlds-2.6.0.jar",
+      "bytes": 52873,
+      "sha256": "52f77c5ec49f787c9c417ebed5d6efd9922f44a202f217376e4f94c0d74f3549"
+    },
+    {
+      "path": "data/lib/plexus-component-annotations-1.5.5.jar",
+      "bytes": 4211,
+      "sha256": "4df7a6a7be64b35bbccf60b5c115697f9ea3421d22674ae67135dde375fcca1f"
+    },
+    {
+      "path": "data/lib/plexus-utils-3.4.2.jar",
+      "bytes": 267326,
+      "sha256": "f957f13604ea1686de805801862f339dbbb6eab9a66f9cc7e4a5c5b27e4fcecc"
+    },
+    {
+      "path": "data/lib/protobuf-java-3.22.3.jar",
+      "bytes": 1676712,
+      "sha256": "59d388ea6a2d2d76ae8efff7fd4d0c60c6f0f464c3d3ab9be8e5add092975708"
+    },
+    {
+      "path": "data/lib/slf4j-api-1.7.36.jar",
+      "bytes": 41125,
+      "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+    },
+    {
+      "path": "data/lib/sqlite-jdbc-3.45.3.0.jar",
+      "bytes": 13513352,
+      "sha256": "cd55db695548e9b1ba38070109f809052e9ed377256f6218b9e4cd4ee603ab55"
+    },
+    {
+      "path": "data/natives/x64/cryptoutils64.dll",
+      "bytes": 210944,
+      "sha256": "1ba073999c3d9fe1baea838291951dd4306608dde3ec37d0d500fb1d567a9071"
+    },
+    {
+      "path": "data/natives/x64/libcrypto-3-x64.dll",
+      "bytes": 5792354,
+      "sha256": "36a6a330e955a1cd54a6efc3a902ef381f58fd55c67c93ea8ce0c6ed705e34c2"
+    },
+    {
+      "path": "data/natives/x64/libwinpthread-1.dll",
+      "bytes": 64409,
+      "sha256": "6e2fe244110f8c3ba8cfe106c94ac888d09325f179d8527198a2da85497058be"
+    },
+    {
+      "path": "data/natives/x86/cryptoutils32.dll",
+      "bytes": 270336,
+      "sha256": "ad7a725ff26bba1f92a847fa6652f72cc1465d6955a4d887ca81b0c27ab2b30c"
+    },
+    {
+      "path": "data/natives/x86/libcrypto-3.dll",
+      "bytes": 5043754,
+      "sha256": "dd98cff559b49af12122fe6c22984efbc9b2b6baee8b205fb7424ab63b821de8"
+    },
+    {
+      "path": "data/natives/x86/libwinpthread-1.dll",
+      "bytes": 78547,
+      "sha256": "100e4eec208d5bca393eeee90b812208e862998edb51273291686be3b67fa41d"
+    },
+    {
+      "path": "data/vysor/AdbWinApi.dll",
+      "bytes": 108128,
+      "sha256": "9a56e72fe1372cb722a80c00b79dcecf2b37165884e470ed05f00c668c0043b0"
+    },
+    {
+      "path": "data/vysor/AdbWinUsbApi.dll",
+      "bytes": 73312,
+      "sha256": "5e77ccb2f25cd3a97553745adf1cd28a5fe8137cf64613b7fef9c6f92ff91f37"
+    },
+    {
+      "path": "data/vysor/SDL2.dll",
+      "bytes": 1786368,
+      "sha256": "55da90f05ad4b95c217a86db72a51f4804f56c2a1b3dc21b67c8bcaf043bab15"
+    },
+    {
+      "path": "data/vysor/adb.exe",
+      "bytes": 6641760,
+      "sha256": "1e1c2280b90b3f01ad84cd8df4858b1b1995012814f3ca8893bcc3ba3848edec"
+    },
+    {
+      "path": "data/vysor/avcodec-61.dll",
+      "bytes": 5522432,
+      "sha256": "6fd7e1e916961d77278b55fbcfbf16dd396f5d590b7afdcc45e6e4405d164f76"
+    },
+    {
+      "path": "data/vysor/avformat-61.dll",
+      "bytes": 629248,
+      "sha256": "61d1853ba4a9426e6df2e0b11a2dd34c8f1712e26c33d343ab17626c8181d2cc"
+    },
+    {
+      "path": "data/vysor/avutil-59.dll",
+      "bytes": 1031680,
+      "sha256": "e1011f38afc195a766df222bc10a3eda267de28e1761a48408c9a6fc9f74e489"
+    },
+    {
+      "path": "data/vysor/icon.png",
+      "bytes": 6530,
+      "sha256": "8e8ca237898faa16014cdd118396af53405b423f3db0508c50cc3edce08eb313"
+    },
+    {
+      "path": "data/vysor/libusb-1.0.dll",
+      "bytes": 215741,
+      "sha256": "c734bfdde719c51a0990a8295310b2d80d5a43b1e0bd655124e55b04ad31168f"
+    },
+    {
+      "path": "data/vysor/scrcpy-server",
+      "bytes": 90808,
+      "sha256": "2ee5ca0863ef440f5b7c75856bb475c5283d0a8359cb370b1c161314fd29dfd9"
+    },
+    {
+      "path": "data/vysor/scrcpy.exe",
+      "bytes": 714762,
+      "sha256": "fefff0b7987d53116ad7949908f7d8bbfa4911d58fed841f651398cc78878985"
+    },
+    {
+      "path": "data/vysor/swresample-5.dll",
+      "bytes": 123392,
+      "sha256": "32589d2958324a69518f2a6ce6fa66ac00bfebe81ed681837ff829783e67b103"
+    },
+    {
+      "path": "release/README-PHAT-HANH.md",
+      "bytes": 707,
+      "sha256": "fd4a92ac226892140caed890a4f015a2f7fc4d9ef2b906b92695171ede826334"
+    },
+    {
+      "path": "tools/Apply-ProjectCleanup.ps1",
+      "bytes": 4587,
+      "sha256": "3f1e44a7997048ab798841a332cf078017256884e3e9982d130a7ca467315add"
+    },
+    {
+      "path": "tools/Start-OtisTX-changer.ps1",
+      "bytes": 3212,
+      "sha256": "0d1d9e2235302c8a386f98188b8a827846ffed4a3f2880e869c07d1c1d6a4ba9"
+    },
+    {
+      "path": "tools/device-info/Collect-DeviceInfo.ps1",
+      "bytes": 34319,
+      "sha256": "c85d5adbdeb9a1dfdb8b6551429c9cca1d1799f3eec6767f49a6ad22377724a1"
+    },
+    {
+      "path": "tools/device-info/Device-Research-Probe.apk",
+      "bytes": 24913,
+      "sha256": "13a5758b1c34aaaaa5a1b81a47bc877db970b5d6f5d2cf96f524d4c7f967729c"
+    },
+    {
+      "path": "tools/device-info/FingerprintChecks.ps1",
+      "bytes": 5917,
+      "sha256": "269475b4a5fb7ed430e287298e6fe92a7f4cf559c4ffc3993e6d5468865afcb9"
+    },
+    {
+      "path": "tools/device-info/HUONG-DAN.md",
+      "bytes": 8755,
+      "sha256": "26d0e12373be8d53a2173b9c38ba79cc7c1a4bcf2005f41be78879fb66b970e9"
+    },
+    {
+      "path": "tools/device-info/ReleaseChecks.ps1",
+      "bytes": 14918,
+      "sha256": "9090f3ef54bffa427fbbe3e1510074903542fb4c10bcfb568868a3bca9480f8e"
+    },
+    {
+      "path": "tools/device-info/expected-build.json",
+      "bytes": 1451,
+      "sha256": "e88593c788320c9aed9c69e77972653b6f026243b86c9dc14cf187ccf863aaa6"
+    },
+    {
+      "path": "tools/device-info/probe-manifest.json",
+      "bytes": 663,
+      "sha256": "ed9ab91bff82dc1538b3c3d4f15f4d256d691eedca0bc7982b301f663ea7f2c7"
+    },
+    {
+      "path": "tools/package-release.py",
+      "bytes": 243,
+      "sha256": "01a57680faf6753e34448cc7f6ae4370e9bbe35bfa61b665e46f57b37e77edc3"
+    },
+    {
+      "path": "tools/package-split-release.py",
+      "bytes": 12380,
+      "sha256": "608cf59d9e879d054b3e4d6f11ec85d1fb7e87375d18a9447bf4457ba23e8355"
+    },
+    {
+      "path": "tools/rom-properties-fix/Apply-Patch.ps1",
+      "bytes": 3142,
+      "sha256": "5739f22ee24c21a24b646a76229f059b404b6e127c26ca3467d0ecc5632ec9e1"
+    }
+  ],
+  "updated": "2026-10-20",
+  "restoreUpdated": "2026-10-14",
+  "product": "OtisTX changer",
+  "pcJarPath": "data/app/OtisTX-changer.jar",
+  "integratedRomPath": "OtisTX-S9-EXP1/BoCai/RomInstall/OtisTX.zip",
+  "cleanupArchive": "D:\\OtisTX-LuuTru-DonDep-20261020-153000",
+  "desktopVisualEdition": "Orbit Blue",
+  "desktopVisualUpdated": "2026-10-20T20:25:03.026547+07:00",
+  "profileApplicationReportUpdated": "2026-10-20T21:17:52.002202+07:00",
+  "version": "1.1",
+  "updatedUtc": "2026-10-25T09:00:04.547149+00:00",
+  "separateReleasePackages": [
+    {
+      "zip": "OtisTX-changer-1.1-Tool.zip",
+      "bytes": 732012734,
+      "sha256": "e3ad0f4e35edfdcb0acf0e481a7c656891029ed0fe7286a2aff6c8a49ebf465e",
+      "fileCount": 663,
+      "zipCrcPassed": true,
+      "allZipFileHashesVerified": true
+    },
+    {
+      "zip": "OtisTX-S9-EXP1-ROM-Setup.zip",
+      "bytes": 1514090943,
+      "sha256": "2f6615755485958a80994ed4dc566a58e70d0640c947632e557889dca36a83e5",
+      "fileCount": 20,
+      "zipCrcPassed": true,
+      "allZipFileHashesVerified": true
+    }
+  ],
+  "cleanupReport": "release/CLEANUP.json"
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "name": "elixir-device-repos",
+    "status": 200,
+    "repos": []
+  },
+  {
+    "name": "maintainer-repos",
+    "status": 404
+  },
+  {
+    "name": "elixir-common-repos",
+    "status": 200,
+    "repos": [
+      "ProjectElixir-Devices/kernel_samsung_exynos9810",
+      "ProjectElixir-Devices/vendor_samsung_exynos9810-common"
+    ]
+  },
+  {
+    "name": "kernel-lumi-repos",
+    "status": 200,
+    "repos": []
+  },
+  {
+    "name": "elixir-manifest-branches",
+    "status": 200,
+    "items": [
+      "Tiramisu",
+      "UNO",
+      "snow",
+      "vany"
+    ]
+  },
+  {
+    "name": "elixir-starlte",
+    "status": 404
+  },
+  {
+    "name": "sexynos-repos",
+    "status": 200,
+    "items": [
+      "Sexynos/android_device_samsung_exynos9810-common",
+      "Sexynos/android_vendor_samsung_exynos9810-common",
+      "Sexynos/android_device_samsung_starlte",
+      "Sexynos/android_vendor_samsung_starlte",
+      "Sexynos/local_manifests",
+      "Sexynos/android_hardware_samsung",
+      "Sexynos/android_device_samsung_slsi_sepolicy",
+      "Sexynos/android_device_samsung_star2lte",
+      "Sexynos/android_device_samsung_crownlte",
+      "Sexynos/android_vendor_samsung_star2lte",
+      "Sexynos/android_vendor_samsung_crownlte",
+      "Sexynos/android_kernel_samsung_exynos9810",
+      "Sexynos/android_device_samsung_a505fn",
+      "Sexynos/android_device_samsung_exynos9610-common",
+      "Sexynos/zero_manifests",
+      "Sexynos/android_device_samsung_universal7420-common",
+      "Sexynos/android_kernel_samsung_exynos7420",
+      "Sexynos/android_device_samsung_zerofltexx",
+      "Sexynos/android_vendor_samsung_zerofltexx",
+      "Sexynos/android_vendor_samsung_universal7420-common",
+      "Sexynos/sexynos.github.io",
+      "Sexynos/adaptation-droidian-exynos9810",
+      "Sexynos/droidian-kernel-samsung-exynos9810",
+      "Sexynos/device_samsung_exynos9810-common",
+      "Sexynos/thirteen_local_manifests",
+      "Sexynos/vendor_samsung_starlte",
+      "Sexynos/vendor_samsung_star2lte",
+      "Sexynos/vendor_samsung_crownlte",
+      "Sexynos/device_samsung_slsi_sepolicy",
+      "Sexynos/amazing-Action-Recovery-builder",
+      "Sexynos/adaptation-exynos9810-script",
+      "Sexynos/android-image-flashing-template",
+      "Sexynos/rootfs-templates-starlte",
+      "Sexynos/rootfs-templates-star2lte",
+      "Sexynos/rootfs-templates-crownlte",
+      "Sexynos/droidian-images-starlte",
+      "Sexynos/droidian-images-star2lte",
+      "Sexynos/droidian-images-crownlte",
+      "Sexynos/droidian-sysfs-torch",
+      "Sexynos/exynos9810-droidian-builder"
+    ]
+  },
+  {
+    "name": "elixir-manifest",
+    "status": 200,
+    "repo": "Project-Elixir/manifest",
+    "branch": "UNO",
+    "archived": false
+  },
+  {
+    "name": "elixir-common",
+    "status": 404
+  },
+  {
+    "name": "elixir-kernel",
+    "status": 404
+  },
+  {
+    "name": "elixir-libcore",
+    "status": 404
+  },
+  {
+    "name": "lineage-common",
+    "status": 200,
+    "repo": "LineageOS/android_device_samsung_exynos9810-common",
+    "branch": "lineage-20",
+    "archived": false
+  },
+  {
+    "name": "elixir-framework",
+    "status": 200,
+    "repo": "Project-Elixir/frameworks_base",
+    "branch": "UNO",
+    "archived": false
+  },
+  {
+    "name": "lineage-starlte",
+    "status": 200,
+    "repo": "LineageOS/android_device_samsung_starlte",
+    "branch": "lineage-20",
+    "archived": false
+  },
+  {
+    "name": "elixir-kernel-real",
+    "status": 200,
+    "repo": "ProjectElixir-Devices/kernel_samsung_exynos9810",
+    "branch": "thirteen",
+    "archived": false
+  },
+  {
+    "name": "elixir-kernel-branches",
+    "status": 200,
+    "items": [
+      "UNO",
+      "thirteen",
+      "twelve"
+    ]
+  },
+  {
+    "name": "elixir-vendor-common",
+    "status": 200,
+    "repo": "ProjectElixir-Devices/vendor_samsung_exynos9810-common",
+    "branch": "UNO",
+    "archived": false
+  },
+  {
+    "name": "elixir-vendor-branches",
+    "status": 200,
+    "items": [
+      "UNO",
+      "cyberxxv",
+      "twelve"
+    ]
+  },
+  {
+    "name": "elixir-snow-readme",
+    "status": 404
+  },
+  {
+    "name": "elixir-samsung-repos",
+    "status": 200,
+    "repos": [
+      "ProjectElixir-Devices/hardware_samsung",
+      "ProjectElixir-Devices/device_samsung_greatlte",
+      "ProjectElixir-Devices/device_samsung_crownlte",
+      "ProjectElixir-Devices/android_device_samsung_f62",
+      "ProjectElixir-Devices/device_samsung_m31",
+      "ProjectElixir-Devices/device_samsung_a51",
+      "ProjectElixir-Devices/kernel_samsung_exynos9810",
+      "ProjectElixir-Devices/device_samsung_universal9611-common",
+      "ProjectElixir-Devices/vendor_samsung_exynos9810-common",
+      "ProjectElixir-Devices/device_samsung_m31s",
+      "ProjectElixir-Devices/android_device_samsung_p3s",
+      "ProjectElixir-Devices/android_device_samsung_exynos9820-common"
+    ]
+  },
+  {
+    "name": "elixir-framework-branches",
+    "status": 200,
+    "items": [
+      "Tiramisu",
+      "UNO",
+      "UNO-qprbak",
+      "qpr-3",
+      "snow",
+      "snow-b",
+      "snow-backup",
+      "tiramisu-qpr"
+    ]
+  },
+  {
+    "name": "sexynos-starlte-branches",
+    "status": 200,
+    "items": [
+      "elixir",
+      "twelve",
+      "twelve-dot",
+      "twelve-plus"
+    ]
+  },
+  {
+    "name": "sexynos-manifests-branches",
+    "status": 200,
+    "items": [
+      "dot",
+      "elixir",
+      "official",
+      "official-nolivedisplay",
+      "official-wip",
+      "official-wip-plus",
+      "twelve",
+      "twelve-noencrypt",
+      "twelve-proprietary"
+    ]
+  },
+  {
+    "name": "elixir-snow-manifest",
+    "status": 200,
+    "repo": null,
+    "branch": null,
+    "archived": null
+  },
+  {
+    "name": "lineage-starlte-branches",
+    "status": 200,
+    "items": [
+      "lineage-15.1",
+      "lineage-17.1",
+      "lineage-20"
+    ]
+  }
+]

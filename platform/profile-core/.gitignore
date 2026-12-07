@@ -1,0 +1,4 @@
+work/
+dist/*.jar
+dist/*.zip
+__pycache__/

@@ -1,0 +1,12 @@
+/* Keep label/focus surfaces consistent with the surrounding navy controls. */
+.otistx-desktop .tab-header-area .tab:selected .tab-label,
+.otistx-desktop .tab-header-area .tab:hover .tab-label {
+    -fx-background-color: transparent;
+}
+.otistx-desktop .borderBackgroundTitle {
+    -fx-background-color: #101b2e;
+}
+.otistx-desktop .button {
+    -fx-background-insets: 0;
+    -fx-effect: null;
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Override</string>
+    <string name="app_subtitle_a10">GMS spoofing framework for Android 10</string>
+
+    <string name="keybox_desc_a10">Import keybox XML for Keymaster attestation</string>
+
+    <string name="btn_save">Save</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_import">Import</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <string name="enabled">Enabled</string>
+    <string name="disabled">Disabled</string>
+    <string name="active">Active</string>
+    <string name="not_loaded">Not loaded</string>
+
+    <string name="keymaster_title">Keymaster HAL</string>
+
+    <string name="database_pixel4xl">Pixel 4 XL (coral)</string>
+    <string name="database_pixel4">Pixel 4 (flame)</string>
+    <string name="database_pixel3xl">Pixel 3 XL (crosshatch)</string>
+    <string name="database_s20ultra">Samsung S20 Ultra (z3q)</string>
+    <string name="database_s10plus">Samsung S10+ (beyond2)</string>
+    <string name="database_op8pro">OnePlus 8 Pro</string>
+    <string name="database_mi10">Xiaomi Mi 10 (umi)</string>
+    <string name="database_note10plus">Samsung Note 10+</string>
+</resources>

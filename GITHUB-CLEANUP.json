@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "source": "D:\\otitx",
+  "cleanup": "Python __pycache__ directories removed. Profile Core work cleanup stopped on an access-denied generated class; remaining work files are excluded from Git.",
+  "preservedLocally": [
+    "backup",
+    "cookies.txt",
+    "data",
+    "apk",
+    "BaoCao-May",
+    "release",
+    "ROM"
+  ],
+  "repository": "source, tests, documentation, installer scripts and branding",
+  "binaryDistribution": "GitHub Releases",
+  "excluded": [
+    "runtime and external dependencies",
+    "work and dist",
+    "personal device reports and logs",
+    "cookies and Wi-Fi",
+    "phone backups",
+    "third-party APKs and extracted audit output"
+  ]
+}

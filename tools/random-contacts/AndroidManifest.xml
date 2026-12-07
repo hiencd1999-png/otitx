@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.otistx.contacts" android:versionCode="3" android:versionName="3.0">
+  <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="28" />
+  <uses-permission android:name="android.permission.READ_CONTACTS" />
+  <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+  <application android:label="OtisTX Synthetic Contacts" android:allowBackup="false">
+    <receiver android:name=".GenerateReceiver" android:exported="true" android:permission="android.permission.DUMP" />
+  </application>
+</manifest>

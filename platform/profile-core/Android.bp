@@ -1,0 +1,8 @@
+// Core is source-ready; inclusion in an actual starlte product is a separate integration gate.
+java_library {
+    name: "otistx-profile-core",
+    srcs: ["src/**/*.java", "android/**/*.java"],
+    exclude_srcs: ["src/**/FileStore.java"],
+    static_libs: ["gson"],
+    installable: false,
+}

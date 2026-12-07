@@ -1,0 +1,23 @@
+Backup folder set to 'data'
+Setting backup options:
+Data
+Updating partition details...
+Failed to mount '/preload' (Invalid argument)
+...done
+ * Total number of partitions to back up: 1
+ * Total size of all data: 810MB
+ * Available space: 53145MB
+[BACKUP STARTED]
+ * Backup Folder: /data/media/0/TWRP/BACKUPS/2162e0a416037ece/data
+Backing up Data (excl. storage)...
+Backups of Data do not include any files in internal storage such as pictures or downloads.
+ * Generating digest...
+ * Digest Created.
+Average backup rate for file systems: 62 MB/sec
+[851 MB TOTAL BACKED UP]
+Updating partition details...
+Failed to mount '/preload' (Invalid argument)
+...done
+[BACKUP COMPLETED IN 14 SECONDS]
+Backup Complete
+Done processing script file

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "target_device": "starlte",
+  "target_soc": "exynos9810",
+  "target_rom_api": 32,
+  "source_tree_status": "NOT_ESTABLISHED",
+  "candidate_root_checks": [
+    {
+      "root": "D:\\Pchanger-4.4-Extended",
+      "exists": true,
+      "markers": {
+        ".repo/manifest.xml": false,
+        "build/envsetup.sh": false,
+        "frameworks/base/services": false,
+        "device/samsung/starlte": false,
+        "vendor/samsung": false,
+        "kernel/samsung": false
+      }
+    },
+    {
+      "root": "D:\\Pchanger-4.4-Extended\\research\\android-override-a10",
+      "exists": true,
+      "markers": {
+        ".repo/manifest.xml": false,
+        "build/envsetup.sh": false,
+        "frameworks/base/services": false,
+        "device/samsung/starlte": false,
+        "vendor/samsung": false,
+        "kernel/samsung": false
+      }
+    },
+    {
+      "root": "D:\\[12]-Pchanger-S9-4.4",
+      "exists": true,
+      "markers": {
+        ".repo/manifest.xml": false,
+        "build/envsetup.sh": false,
+        "frameworks/base/services": false,
+        "device/samsung/starlte": false,
+        "vendor/samsung": false,
+        "kernel/samsung": false
+      }
+    }
+  ],
+  "missing_build_inputs": [
+    "Pinned ROM repo manifest",
+    "starlte device tree",
+    "matching vendor tree",
+    "matching kernel tree",
+    "framework/runtime modification sources",
+    "toolchain/build recipe"
+  ],
+  "reference_repo": {
+    "path": "research/android-override-a10",
+    "purpose": "REFERENCE_ONLY_NOT_STArLTE_API32_SOURCE_TREE"
+  },
+  "legacy_jar": {
+    "path": "data\\app\\OtisTX-changer.jar",
+    "sha256": "7096eaef9ee367568e49c7274113249a4b7aba042023d408be1ff6134cf584c9"
+  },
+  "packaged_rom": {
+    "path": "OtisTX-S9-EXP1\\BoCai\\RomInstall\\OtisTX.zip",
+    "sha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa",
+    "relevant_entries": [
+      "otistx-port/payload/system/framework/framework.jar",
+      "otistx-port/payload/system/framework/services.jar",
+      "otistx-port/payload/system/lib/libpchanger_jni.so",
+      "otistx-port/payload/system/lib/libpchanger_rt.so",
+      "otistx-port/payload/system/lib64/libpchanger_jni.so",
+      "otistx-port/payload/system/lib64/libpchanger_rt.so",
+      "otistx-port/payload/system/Utils/PchangerExtra.properties",
+      "otistx-port/payload/system/etc/PchangerExtra.properties"
+    ]
+  },
+  "device_boot_acceptance": "NOT_RUN",
+  "full_rom_build": "BLOCKED_SOURCE_TREE_MISSING"
+}

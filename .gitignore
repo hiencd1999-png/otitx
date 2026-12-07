@@ -1,0 +1,19 @@
+# Local state and personal data
+/.local/
+/backup/
+/BaoCao-May/
+/cookies.txt
+/android_info.txt
+/data/
+/apk/
+# Rebuildable output and bundled dependencies
+**/work/
+**/dist/
+**/__pycache__/
+*.pyc
+*.log
+/OtisTX-S9-EXP1/BoCai/Logs/
+/OtisTX-S9-EXP1/BoCai/RomInstall/*.zip
+/OtisTX-S9-EXP1/BoCai/adb/
+/release/*.zip
+/runtime/

@@ -1,0 +1,244 @@
+{
+  "brand": "OtisTX changer",
+  "sourceRomSha256": "0b96c239e4a17ed35b55b7cf6e606bdf70de7566cf74a3af27526fcd48f65070",
+  "romSha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa",
+  "recoverySha256": "8f32d43cfc9cf327cd185ec516d4942647f4a802a1e6d0fdbe7894e2b3566d2d",
+  "recoveryBytes": 42827776,
+  "bootAnimationSha256": "183d8fa4ecb921de28123317079b2b06161321bf284e53d47e826ab0ad73fd90",
+  "changedEntries": [
+    "META-INF/com/google/android/update-binary",
+    "otistx-port/manifest.tsv",
+    "otistx-port/SHA256SUMS",
+    "otistx-port/recovery.img"
+  ],
+  "newPayload": "system/product/media/bootanimation.zip",
+  "recoveryXmlChanged": [
+    "twres/splash.xml",
+    "twres/ui.xml"
+  ],
+  "romBootKernelVendorUnchanged": true,
+  "flashed": false,
+  "verification": {
+    "zipCrcPassed": true,
+    "zip32LocalHeaders": true,
+    "payloadChecksums": 54,
+    "bootAnimationFrames": 48,
+    "bootAnimationZipStored": true,
+    "recoveryKernelDtbIdentical": true,
+    "recoveryBootSha1Valid": true,
+    "recoveryXmlAndImagesValid": true,
+    "wallpaperPropertySupportedByPackagedFramework": true,
+    "newVisualEditionTestedOnDevice": false,
+    "phoneWritesDuringBuild": false,
+    "postBootVisualPropertiesAndChecksumsRequired": true
+  },
+  "singleEntryPoint": "CaiDatSach.bat",
+  "unattendedConfirmations": [
+    "CAI-OTISTX",
+    "FORMAT-DATA"
+  ],
+  "rootRomPath": "BoCai/RomInstall/OtisTX.zip",
+  "cleanupScope": [
+    "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1",
+    "D:\\[12]-BoCaiRomPchanger-Elixir-EXP1-[S9]"
+  ],
+  "cleanup": {
+    "completed": true,
+    "deleted": [
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\MO-BO-CAI.bat",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\OtisTX-Recovery-Only.zip",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\Odin",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\BoCai\\CaiDatSach.bat",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\BoCai\\KiemTraBoCai.bat",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\BoCai\\LayLogRecovery.bat",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\BoCai\\TiengAnhTWRP.bat",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\BoCai\\TiepTucSauFormatData.bat",
+      "D:\\Pchanger-4.4-Extended\\OtisTX-S9-EXP1\\BoCai\\VeHomeSauChanger.bat",
+      "D:\\[12]-BoCaiRomPchanger-Elixir-EXP1-[S9]",
+      "D:\\Pchanger-4.4-Extended\\.local\\otistx-oneclick\\CaiDatSach.bat",
+      "D:\\Pchanger-4.4-Extended\\.local\\otistx-oneclick\\OtisTX.zip"
+    ],
+    "legacyLogsBackup": "D:\\Pchanger-4.4-Extended\\backup\\installer-logs-before-cleanup\\legacy-source",
+    "singleBatch": "CaiDatSach.bat"
+  },
+  "zipRepair": {
+    "sourceRomSha256": "ce5ace9b135875804bc8b2e0b86c59aaf606b24f3e5591684181bd06bb9a8115",
+    "romSha256": "1c5a652b16da4f2a3f1ba470dbb45e7f94924916d7fb80cc94234085196e63c8",
+    "zipFormat": "classic (ZIP32), ZIP64 disabled",
+    "changedPayloadEntries": [
+      "META-INF/com/google/android/update-binary"
+    ],
+    "stageTracking": [
+      "PREPARE",
+      "EXTRACTING",
+      "PREFLIGHT",
+      "BASE_WRITE_STARTED",
+      "OVERLAY_WRITE_STARTED",
+      "RECOVERY_WRITE_STARTED",
+      "COMPLETE"
+    ],
+    "diagnosticSerial": "2280ee2635027ece",
+    "diagnosticRecoveryBootId": "fee48e5e-b379-4e06-b5ca-3da4b80a52ab",
+    "deviceDiagnosticsOnly": true
+  },
+  "automaticMode": "CleanInstall for a new/completed installation; ResumeInstall only for a validated pre-write checkpoint; uncertain outcomes blocked",
+  "previousVisualRelease": {
+    "romSha256": "1c5a652b16da4f2a3f1ba470dbb45e7f94924916d7fb80cc94234085196e63c8",
+    "recoverySha256": "ff6f37891af47a6f7760a351e0fe1e202ff217941aebd3c0f47bfb54d777add3",
+    "bootAnimationSha256": "40d2199602ef74d577f107893224d8a85f6a640d1a4cf8d6c5e5b37e815b900b"
+  },
+  "visualEdition": "Orbit Blue 2026-10-20",
+  "visualBuild": {
+    "brand": "OtisTX changer",
+    "visualEdition": "Orbit Blue 2026-10-20",
+    "sourceRomSha256": "1c5a652b16da4f2a3f1ba470dbb45e7f94924916d7fb80cc94234085196e63c8",
+    "romSha256": "ef54750d5ea3318e81a93778638b98ace6d0ea1751eb168d9317ebf380fb268e",
+    "recoverySha256": "8f32d43cfc9cf327cd185ec516d4942647f4a802a1e6d0fdbe7894e2b3566d2d",
+    "recoveryBytes": 42827776,
+    "bootAnimationSha256": "183d8fa4ecb921de28123317079b2b06161321bf284e53d47e826ab0ad73fd90",
+    "bootAnimationFrames": 48,
+    "wallpaperSha256": "bf19a09a6a8ad232407c8d3291a2a9ffadd08270be2ee03e1007aa5092c11557",
+    "wallpaperResolution": [
+      1440,
+      2960
+    ],
+    "wallpaperProperty": "ro.config.wallpaper=/product/etc/otistx/wallpaper.png",
+    "payloadChecksums": 54,
+    "recoveryAssetsChanged": [
+      "twres/images/logo.png",
+      "twres/images/splashlogo.png",
+      "twres/images/splashteamwin.png",
+      "twres/languages/de.xml",
+      "twres/splash.xml",
+      "twres/ui.xml",
+      "twres/images/otis-logo.png",
+      "twres/images/otis-splashlogo.png"
+    ],
+    "romBootKernelVendorUnchanged": true,
+    "recoveryKernelDtbUnchanged": true,
+    "zip64": false,
+    "flashed": false,
+    "bootloaderSamsungLogoModified": false,
+    "generatedAssetsTool": "built-in image_gen",
+    "sourceAssetFiles": [
+      "logo-master.png",
+      "icon-master.png",
+      "wallpaper-master.png"
+    ],
+    "wallpaperPropertyFile": "/product/etc/build.prop"
+  },
+  "visualVerification": {
+    "zipEntries": 72,
+    "zip32": true,
+    "crcPassed": true,
+    "changed": [
+      "META-INF/com/google/android/update-binary",
+      "otistx-port/manifest.tsv",
+      "otistx-port/SHA256SUMS",
+      "otistx-port/recovery.img",
+      "otistx-port/payload/system/product/media/bootanimation.zip"
+    ],
+    "added": [
+      "otistx-port/payload/system/product/etc/otistx/wallpaper.png",
+      "otistx-port/payload/system/product/etc/otistx/visual-defaults.sh"
+    ],
+    "payloadChecksums": 54,
+    "bootFrames": 48,
+    "wallpaperResolution": [
+      1440,
+      2960
+    ],
+    "recoveryKernelDtbIdentical": true,
+    "recoveryBootSha1Valid": true,
+    "recoveryXmlAndImagesValid": true
+  },
+  "visualPropertyTests": {
+    "correctPath": "/product/etc/build.prop",
+    "actualDevicePropertiesPreserved": true,
+    "wrongPathUntouched": true,
+    "duplicatesRemoved": true,
+    "idempotentKeys": true,
+    "missingWallpaperRejectedWithoutPropertyWrite": true,
+    "missingActualPropRejected": true,
+    "shellSyntaxValid": true,
+    "ownershipAndSelinuxMocked": true,
+    "phoneRomFlashed": false
+  },
+  "previousVisualWallpaperRomSha256": "f7b472ad17fdc8469a12d96000a8aebdbc82f50bd7e39f0ad5e6806d91ea97c6",
+  "wallpaperConfigFix": {
+    "previousRomSha256": "f7b472ad17fdc8469a12d96000a8aebdbc82f50bd7e39f0ad5e6806d91ea97c6",
+    "romSha256": "ef54750d5ea3318e81a93778638b98ace6d0ea1751eb168d9317ebf380fb268e",
+    "zip32": true,
+    "crcPassed": true,
+    "payloadChecksums": 54,
+    "zipEntries": 72,
+    "changedEntries": [
+      "otistx-port/SHA256SUMS",
+      "otistx-port/payload/system/product/etc/otistx/visual-defaults.sh"
+    ],
+    "bootRecoveryKernelVendorAndImagesUnchanged": true,
+    "configTests": {
+      "correctPath": "/product/etc/build.prop",
+      "actualDevicePropertiesPreserved": true,
+      "wrongPathUntouched": true,
+      "duplicatesRemoved": true,
+      "idempotentKeys": true,
+      "missingWallpaperRejectedWithoutPropertyWrite": true,
+      "missingActualPropRejected": true,
+      "shellSyntaxValid": true,
+      "ownershipAndSelinuxMocked": true,
+      "phoneRomFlashed": false
+    },
+    "rootCause": "Wrong product property path: /product/build.prop instead of /product/etc/build.prop",
+    "freshInstallFixTestedOnDevice": false
+  },
+  "wallpaperBackendTests": {
+    "validDefaultsAccepted": true,
+    "mockedAdb": true,
+    "syntaxValid": true,
+    "missingAndWrongPropertiesRejected": true,
+    "badWallpaperAndBootChecksumsRejected": true
+  },
+  "viewPatch": {
+    "previousRomSha256": "ef54750d5ea3318e81a93778638b98ace6d0ea1751eb168d9317ebf380fb268e",
+    "romSha256": "e0258c2e980305eb79083f0f4edd6b9051d75a78a85948ecd79fc38a5574a7f2",
+    "servicesSha256": "92518a063045940ef1d6ae375e371578617ea602f241a19dd234da35013d721c",
+    "changedEntries": [
+      "otistx-port/payload/system/framework/services.jar",
+      "otistx-port/SHA256SUMS"
+    ],
+    "zipCrcPassed": true,
+    "zip32Passed": true,
+    "allOverlayChecksumsPassed": true,
+    "baselineBackup": "D:\\Pchanger-4.4-Extended\\tools\\view-fix\\work\\OtisTX-before-view-ef54750d5ea3318e.zip",
+    "updatedUtc": "2026-10-21T14:05:07.315733+00:00",
+    "devicePatchInstalled": true,
+    "deviceBootCompleted": true,
+    "devicePolicyRuntimeCasesPassed": 4,
+    "liveOtpCaptchaCompared": false
+  },
+  "wallpaperPathUpdate": {
+    "previousRomSha256": "e0258c2e980305eb79083f0f4edd6b9051d75a78a85948ecd79fc38a5574a7f2",
+    "romSha256": "22bbb022fa341e9412e04471467118823de6ba856a92c28c032e173ffbf840fa",
+    "oldWallpaperPath": "/product/etc/otistx/wallpaper.png",
+    "wallpaperPath": "/product/etc/wallpaper.png",
+    "wallpaperBytesUnchanged": true,
+    "wallpaperSha256": "bf19a09a6a8ad232407c8d3291a2a9ffadd08270be2ee03e1007aa5092c11557",
+    "changedEntries": [
+      "otistx-port/manifest.tsv",
+      "otistx-port/SHA256SUMS",
+      "otistx-port/payload/system/product/etc/otistx/visual-defaults.sh"
+    ],
+    "renamedPayload": {
+      "from": "system/product/etc/otistx/wallpaper.png",
+      "to": "system/product/etc/wallpaper.png"
+    },
+    "payloadChecksumsVerified": 54,
+    "zip32Passed": true,
+    "zipCrcPassed": true,
+    "installerReferencesUpdated": true,
+    "phoneFlashed": false,
+    "backup": "D:\\Pchanger-4.4-Extended\\tools\\profile-metadata-fix\\work\\ROM-before-wallpaper-e0258c2e980305eb.zip",
+    "updatedUtc": "2026-10-23T09:58:20.250144+00:00"
+  }
+}
