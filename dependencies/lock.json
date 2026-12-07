@@ -517,5 +517,16 @@
     "url": "https://dl.google.com/android/repository/platform-35-ext15_r01.zip",
     "archiveSha1": "ce757091f933b7ac646bf197ce8957cc73b95614",
     "androidJarSha256": "aec874bb691a604a64b93c907b65c26bcc1311050e09413cf050bc5bd9e68488"
+  },
+  "bootstrapGroups": {
+    "core": {
+      "runtime-lib/gson-2.10.1.jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar"
+      },
+      "android-sdk/platforms/android-35/android.jar": {
+        "url": "https://dl.google.com/android/repository/platform-35-ext15_r01.zip",
+        "memberSuffix": "/android.jar"
+      }
+    }
   }
 }

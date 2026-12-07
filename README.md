@@ -23,6 +23,8 @@ Cookie, Wi-Fi, danh ba, lich su, bao cao thiet bi, backup dien thoai va cache kh
 
 ## Build và phát hành
 
+Build độc lập từ clone sạch hiện có cho **Profile Core**: `python build.py --target core --fetch-deps` (Git, Python 3.12+, JDK 11). Xem [build từ source và giới hạn desktop/ROM](docs/SOURCE-BUILD.md). `python build.py --status` hiển thị source còn thiếu; build đầy đủ Tool/ROM sẽ dừng rõ ràng thay vì dùng JAR/ROM nền.
+
 Xem [hướng dẫn build, triển khai và đóng gói](docs/BUILD-AND-RELEASE.md) cùng [cách chuẩn bị dependency](dependencies/README.md). Đóng gói dùng danh sách từng file trong `release-inputs.json`, có chế độ `--plan` để kiểm tra trước. Các builder Backup/Change/Properties/Metadata chỉ tạo đầu ra trong `dist`; triển khai PC dùng `tools/deploy-jar.py` và chỉ ghi khi có `--apply`.
 
 ## Dữ liệu và kiểm thử thiết bị

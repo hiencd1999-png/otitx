@@ -1,0 +1,9 @@
+{
+  "target": "core",
+  "freshClone": true,
+  "usedRuntimeOrApplicationJar": false,
+  "downloadedDependencies": true,
+  "repeatBuildSha256Matches": true,
+  "jarSha256": "40defe34ead6b4409b9fa09902db2fd93c77192c5ee0982ac25067d31928a99e",
+  "desktopOrRomBuilt": false
+}

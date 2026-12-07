@@ -2,6 +2,8 @@
 
 ## Chuẩn bị
 
+Đường build từ source mới nằm tại `build.py`; xem `SOURCE-BUILD.md`. Hiện target `core` build độc lập từ clone sạch. Các hướng dẫn bản vá legacy bên dưới vẫn cần baseline binary rõ ràng và không được xem là build ứng dụng/ROM hoàn chỉnh từ source.
+
 Đọc `dependencies/README.md` và nhập dependency đã ghim checksum. Các bản vá cũ cần đúng JAR/ROM nền trước vá; repository chưa có toàn bộ source gốc để dựng lại tool và ROM từ đầu.
 
 ## Build chỉ tạo đầu ra

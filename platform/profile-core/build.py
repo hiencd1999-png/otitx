@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-from build_support import java_bin, build_tools, runtime_libs, dependency, source_jar
+from build_support import java_tool, dependency
 import datetime
 import hashlib
 import json
@@ -36,10 +36,8 @@ def main():
     classes, tests, android_classes = run / 'core', run / 'tests', run / 'android'
     for folder in (classes, tests, android_classes):
         folder.mkdir()
-    javac = java_bin() / 'javac.exe'
-    java = java_bin() / 'java.exe'
-    if not javac or not java:
-        raise RuntimeError('A local JDK is required')
+    javac = java_tool('javac')
+    java = java_tool('java')
     gson = dependency('runtime-lib/gson-2.10.1.jar')
     sdk = dependency('android-sdk/platforms/android-35/android.jar')
     lock = json.loads((HERE / 'dependency-lock.json').read_text(encoding='utf-8'))
@@ -107,7 +105,7 @@ def main():
             entry = zipfile.ZipInfo('platform/profile-core/' + file.relative_to(HERE).as_posix(), (2026, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(entry, file.read_bytes())
-        for relative in ('tools/build_support.py', 'tools/runtime_support.py', 'dependencies/lock.json', 'dependencies/import-local.py', 'dependencies/README.md'):
+        for relative in ('build.py', 'build-targets.json', 'tools/build_support.py', 'tools/runtime_support.py', 'tools/source_readiness.py', 'dependencies/lock.json', 'dependencies/import-local.py', 'dependencies/bootstrap.py', 'dependencies/README.md', 'docs/SOURCE-BUILD.md', 'docs/SOURCE-READINESS.json'):
             entry = zipfile.ZipInfo(relative, (2026, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(entry, (ROOT / relative).read_bytes())

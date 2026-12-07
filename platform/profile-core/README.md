@@ -22,19 +22,20 @@ Triển khai phần 1 và 2 của lộ trình: hợp đồng profile/capability 
 
 ## Build và kiểm thử
 
-Từ thư mục gốc dự án:
+Từ bản clone sạch, cần Python 3.12+ và JDK 11 (`JAVA_HOME` hoặc `javac` trong PATH):
 
 ```powershell
-python platform/profile-core/prepare_contracts.py
-python platform/profile-core/build.py
+python build.py --target core --fetch-deps
 ```
 
-Lệnh đầu tái tạo contract và đọc/hash artifact cục bộ. Lệnh sau dùng JDK/Gson/SDK đã có sẵn, kiểm dependency lock, build thư viện và chạy kiểm thử. Không tải dependency, gọi ADB, cài APK, flash hoặc sửa tool/ROM đang dùng.
+Lệnh này tải Gson/SDK đã ghim checksum từ nguồn chính thức rồi compile core và Android adapter, chạy kiểm thử và đóng gói. Không cần JAR ứng dụng, runtime, lịch sử vá hoặc dependency nhập tay. Lần sau chạy `python build.py --target core` để build offline. Xem [quy trình clone sạch](../../docs/SOURCE-BUILD.md).
+
+`prepare_contracts.py` là công cụ tái tạo bằng chứng inventory khi có binary cục bộ; không phải bước bắt buộc khi build các contract đã commit.
 
 Đầu ra:
 
 - `dist/otistx-profile-core.jar`: thư viện core và adapter, chưa chứa Gson; dependency nằm trong `dependency-lock.json`.
-- `dist/OtisTX-starlte-Profile-Core-DEV.zip`: mã nguồn, contract, tài liệu, JAR và bằng chứng build; cần dependency cục bộ theo cấu trúc workspace để build lại, không phải gói cài ROM.
+- `dist/OtisTX-starlte-Profile-Core-DEV.zip`: mã nguồn, contract, tài liệu, JAR và bằng chứng build; dependency có thể được lấy bằng bootstrap đã ghim checksum, không phải gói cài ROM.
 - [dist/BUILD.json](dist/BUILD.json): trạng thái build/test, giới hạn kiểm chứng và checksum source/dependency/artifact.
 - [dist/TESTS.log](dist/TESTS.log): kết quả kiểm thử.
 

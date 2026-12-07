@@ -31,6 +31,13 @@ def java_bin():
     raise RuntimeError('Set JAVA_HOME to a JDK, or configure dependencies/local.json (javaHome).')
 
 
+def java_tool(name):
+    path = java_bin() / (name + ('.exe' if os.name == 'nt' else ''))
+    if not path.is_file():
+        raise RuntimeError('JDK tool missing: ' + str(path))
+    return path
+
+
 def dependency(relative):
     """Resolve and verify a dependency against the checked-in SHA-256 lock."""
     lock = json.loads((DEPENDENCIES / 'lock.json').read_text('utf-8'))

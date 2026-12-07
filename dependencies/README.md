@@ -1,5 +1,7 @@
 # Dependency cho build
 
+**Clone sạch để build Profile Core:** đặt `JAVA_HOME` cho JDK 11 rồi chạy `python build.py --target core --fetch-deps` ở gốc repo. Bootstrap lấy hai dependency đã ghim từ Maven Central/Google và kiểm SHA-256, không cần runtime/JAR OtisTX. Xem `docs/SOURCE-BUILD.md`. Importer bên dưới dành cho quy trình patch legacy hoặc chuẩn bị dependency offline.
+
 Python 3.12+ và JDK 11 là điều kiện chạy bộ build trên Windows. Đặt `JAVA_HOME`, đưa `javac` vào PATH, hoặc dùng `--java-home` khi nhập dependency. Không có đường dẫn ổ D/JDK cá nhân trong script build.
 
 `lock.json` ghim SHA-256 của từng file. Binary được nhập vào `dependencies/runtime-lib/`, `build-tools/`, `android-sdk/`; các thư mục này và `local.json` không đưa vào Git. `work/` chỉ chứa kết quả build/thử nghiệm. Bản phát hành Tool có thư viện runtime; các công cụ build và SDK cần có riêng.
